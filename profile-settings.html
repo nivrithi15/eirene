@@ -43,7 +43,7 @@
           <label for="profile-picture-input" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-primary text-white text-sm font-semibold cursor-pointer hover:opacity-90 transition-opacity">
             <span class="material-symbols-outlined text-base">photo_camera</span> Change picture
           </label>
-          <input id="profile-picture-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
+          <input id="profile-picture-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
           <p id="picture-status" class="font-body text-sm text-on-surface-variant mt-2"></p>
         </div>
       </div>
@@ -71,8 +71,7 @@
   </main>
 
   <script type="module">
-    import { getProfile, requireDashboard, updateProfilePicture, upsertProfile } from './js/supabase-client.js';
-    import { getCloudinaryConfig, getProfilePhotoUrl, uploadProfilePhoto } from './js/cloudinary-client.js';
+    import { getProfile, requireDashboard, upsertProfile } from './js/supabase-client.js';
 
     (async () => {
       const result = await requireDashboard();
@@ -92,30 +91,33 @@
       nameInput.value = profile?.name || user.user_metadata?.display_name || '';
       birthDateInput.value = profile?.baby_birth_date || '';
       languageInput.value = profile?.preferred_language || 'english';
-      if (profile?.avatar_url || user.user_metadata?.avatar_url) {
-        profilePicture.src = getProfilePhotoUrl(profile.avatar_url || user.user_metadata?.avatar_url);
+      const savedProfilePicture = localStorage.getItem('eirene_profile_picture');
+      if (savedProfilePicture) {
+        profilePicture.src = savedProfilePicture;
       }
 
       pictureInput.addEventListener('change', async () => {
         const file = pictureInput.files?.[0];
         if (!file) return;
-        if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
-          pictureStatus.textContent = 'Please choose an image smaller than 5 MB.';
+        const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!allowedImageTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
+          pictureStatus.textContent = 'Please choose a JPG, PNG, or WEBP image smaller than 5 MB.';
           pictureInput.value = '';
           return;
         }
-        pictureStatus.textContent = 'Uploading...';
+        pictureStatus.textContent = 'Reading picture...';
         try {
-          const config = getCloudinaryConfig();
-          if (!config.cloudName || !config.uploadPreset) throw new Error('Missing CLOUDINARY_CLOUD_NAME or CLOUDINARY_UPLOAD_PRESET.');
-          const secureUrl = await uploadProfilePhoto(file);
-          const { error } = await updateProfilePicture(secureUrl);
-          if (error) throw error;
-          profilePicture.src = getProfilePhotoUrl(secureUrl);
+          const imageDataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('Unable to read image.'));
+            reader.readAsDataURL(file);
+          });
+          localStorage.setItem('eirene_profile_picture', imageDataUrl);
+          profilePicture.src = imageDataUrl;
           pictureStatus.textContent = 'Profile picture updated.';
-        } catch (error) {
-          console.error('Unable to update profile picture:', error);
-          pictureStatus.textContent = 'We could not update your picture. Please try again.';
+        } catch {
+          pictureStatus.textContent = 'We could not read your picture. Please try again.';
         } finally {
           pictureInput.value = '';
         }

@@ -142,7 +142,7 @@
 <img id="profile-picture" alt="User profile" class="h-10 w-10 rounded-full object-cover border border-outline-variant" data-alt="A refined, minimalist headshot of a woman softly lit in a bright, modern indoor setting, embodying calm feminine maturity. Neutral tones, editorial wellness aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA851yCgb55Rrl0rf9UUsP1e0wW14PyPSvzBWgHWstDoi_qVIGqAeHqtvnZP5cyAtOv_x91qtfzIUzCRcu2TwEP2YJiX-CdaDOmdd_sy4skOP_NoVq5LMHiKJp_eTKz3J1VQDnIHqdWTac1-PywzkZC0fnU8TGZIGeKVjmDLke-6ud454AdIO0yVk1FdtRiC1_4M5G-tVaUkxNISCOVwXTzFeLaHB0G336v2p9ZWho3pklztOEyKsu4HA">
 <span class="material-symbols-outlined absolute inset-0 flex items-center justify-center rounded-full bg-deep-plum/75 text-white opacity-0 group-hover:opacity-100 transition-opacity text-base">photo_camera</span>
 </button>
-<input id="profile-picture-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
+<input id="profile-picture-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
 <a href="check-in.html" class="bg-deep-plum text-on-primary font-label-lg text-label-lg px-6 py-2 rounded-full hover:opacity-90 transition-opacity">Check in</a>
 <button id="btn-logout" class="text-on-surface-variant hover:text-deep-plum transition-colors duration-200 font-label-lg text-label-lg border border-outline-variant rounded-full px-4 py-1.5 text-sm" title="Sign out">
   <span class="material-symbols-outlined text-sm align-middle mr-1" style="font-size:16px">logout</span>Sign out
@@ -333,9 +333,8 @@
 </nav>
 
 <script type="module">
-import { getProfile, getRecentCheckIns, getTodayCheckIn, deleteCheckIn, requireDashboard, signOut, updateProfilePicture, upsertProfile } from './js/supabase-client.js';
+import { getProfile, getRecentCheckIns, getTodayCheckIn, deleteCheckIn, requireDashboard, signOut, upsertProfile } from './js/supabase-client.js';
 import { decodeCheckInNotes, getRecentTrend } from './js/checkin.js';
-import { getCloudinaryConfig, getProfilePhotoUrl, uploadProfilePhoto } from './js/cloudinary-client.js';
 
 (async () => {
   // Protect this page
@@ -349,8 +348,9 @@ import { getCloudinaryConfig, getProfilePhotoUrl, uploadProfilePhoto } from './j
     const defaultProfilePicture = profilePicture?.src || '';
 
     const { data: profile } = await getProfile(user.id);
-    if ((profile?.avatar_url || user.user_metadata?.avatar_url) && profilePicture) {
-        profilePicture.src = getProfilePhotoUrl(profile?.avatar_url || user.user_metadata?.avatar_url);
+    const savedProfilePicture = localStorage.getItem('eirene_profile_picture');
+    if (savedProfilePicture && profilePicture) {
+        profilePicture.src = savedProfilePicture;
     }
 
         const postpartumWeekEl = document.getElementById('postpartum-week');
@@ -377,23 +377,26 @@ import { getCloudinaryConfig, getProfilePhotoUrl, uploadProfilePhoto } from './j
             return;
         }
 
-        const cloudinaryConfig = getCloudinaryConfig();
-        if (!cloudinaryConfig.cloudName || !cloudinaryConfig.uploadPreset) {
-            alert('Cloudinary upload is not configured yet.');
+        const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!allowedImageTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
+            alert('Please choose a JPG, PNG, or WEBP image smaller than 5 MB.');
             profilePictureInput.value = '';
             return;
         }
 
         profilePictureButton.disabled = true;
         try {
-            const secureUrl = await uploadProfilePhoto(file);
-            if (profilePicture) profilePicture.src = getProfilePhotoUrl(secureUrl);
-            const { error: profilePictureError } = await updateProfilePicture(secureUrl);
-            if (profilePictureError) throw profilePictureError;
-        } catch (error) {
-            console.error(error);
+            const imageDataUrl = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Unable to read image.'));
+                reader.readAsDataURL(file);
+            });
+            localStorage.setItem('eirene_profile_picture', imageDataUrl);
+            if (profilePicture) profilePicture.src = imageDataUrl;
+        } catch {
             if (profilePicture) profilePicture.src = defaultProfilePicture;
-            alert('We could not upload your profile picture. Please try again.');
+            alert('We could not read your profile picture. Please try again.');
         } finally {
             profilePictureButton.disabled = false;
             profilePictureInput.value = '';
