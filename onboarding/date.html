@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Eirene - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e0d8d9",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#66394a",
+                        "surface-container-highest": "#e9e0e1",
+                        "error": "#ba1a1a",
+                        "primary": "#82505b",
+                        "inverse-on-surface": "#f8eff0",
+                        "background": "#fff8f8",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#95a28e",
+                        "on-primary-fixed": "#330f19",
+                        "on-secondary-fixed": "#330f1e",
+                        "on-error": "#ffffff",
+                        "secondary": "#815061",
+                        "on-background": "#1e1b1c",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#ffc1d5",
+                        "on-tertiary-fixed": "#141e10",
+                        "on-tertiary-container": "#2d3929",
+                        "secondary-fixed-dim": "#f3b6c9",
+                        "tertiary-fixed-dim": "#bdcbb5",
+                        "on-tertiary-fixed-variant": "#3e4a39",
+                        "surface-tint": "#82505b",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#673943",
+                        "primary-container": "#c98f9a",
+                        "inverse-primary": "#f5b6c1",
+                        "surface-bright": "#fff8f8",
+                        "on-primary-container": "#532933",
+                        "on-error-container": "#93000a",
+                        "surface": "#fff8f8",
+                        "on-surface": "#1e1b1c",
+                        "primary-fixed": "#ffd9df",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#514345",
+                        "primary-fixed-dim": "#f5b6c1",
+                        "tertiary-fixed": "#d9e7d0",
+                        "surface-container": "#f5eced",
+                        "outline-variant": "#d5c2c4",
+                        "on-secondary-container": "#7b4c5d",
+                        "surface-container-high": "#efe6e7",
+                        "inverse-surface": "#342f30",
+                        "surface-container-low": "#faf1f2",
+                        "secondary-fixed": "#ffd9e3",
+                        "surface-variant": "#e9e0e1",
+                        "outline": "#837375",
+                        "tertiary": "#566250"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "24px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "section-gap": "48px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-calendar {
+            background-color: theme('colors.surface-container');
+        }
+        .date-btn:hover:not(:disabled) {
+            background-color: theme('colors.secondary-container');
+            color: theme('colors.on-secondary-container');
+        }
+        .date-btn.selected {
+            background-color: theme('colors.primary-container');
+            color: theme('colors.on-primary-container');
+        }
+        .organic-shape {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.15;
+            fill: theme('colors.tertiary-container');
+            filter: blur(40px);
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-center relative overflow-x-hidden overflow-y-auto text-on-surface">
+<!-- Ambient organic shapes -->
+<svg class="organic-shape w-96 h-96 top-[-10%] left-[-10%]" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,81.3,-46.3C90.8,-33.5,96.8,-18,94.3,-3.3C91.8,11.5,80.7,25.4,69.5,36.5C58.3,47.6,47,56.1,34.8,63.1C22.5,70.1,9.2,75.6,-4.2,74.9C-17.6,74.1,-31.2,67.1,-43.3,58.8C-55.4,50.6,-66.1,41,-74.4,28.8C-82.6,16.6,-88.4,1.8,-86.3,-12.3C-84.1,-26.4,-74,-39.8,-62,-51.2C-50.1,-62.7,-36.2,-72.2,-21.7,-77.9C-7.1,-83.6,8.2,-85.4,22.8,-82C37.5,-78.7,51.4,-70.2,44.7,-76.4Z" transform="translate(100 100)"></path>
+</svg>
+<svg class="organic-shape w-[30rem] h-[30rem] bottom-[-15%] right-[-10%]" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M51.5,-67.2C64.3,-58.5,70.7,-41,74.7,-24C78.7,-7,80.4,9.5,74.4,23.3C68.4,37.1,54.7,48.2,40.1,56.8C25.5,65.4,10,71.5,-4.4,76.6C-18.7,81.7,-32,85.8,-43.5,80.2C-55,74.6,-64.7,59.3,-71.4,43.4C-78.1,27.5,-81.8,11,-78.9,-4.4C-76.1,-19.9,-66.7,-34.4,-54.6,-44.7C-42.6,-55,-28,-61.2,-13.4,-65.4C1.2,-69.5,15.7,-71.6,28.9,-68.8C42.2,-66,54.2,-58.2,51.5,-67.2Z" transform="translate(100 100)"></path>
+</svg>
+<!-- Header / Brand -->
+<header class="absolute top-0 left-0 w-full py-8 px-container-margin flex justify-center z-10">
+<span class="font-headline-md text-headline-md text-primary tracking-wide">Eirene</span>
+</header>
+<!-- Main Content Container -->
+<main class="w-full max-w-2xl px-container-margin z-10 flex flex-col items-center mt-section-gap">
+<h1 class="font-headline-lg text-headline-lg md:text-[40px] md:leading-[48px] text-center mb-stack-md text-primary-fixed-variant dark:text-primary">Your postpartum journey</h1>
+<p class="font-body-lg text-body-lg text-center text-on-surface-variant mb-section-gap max-w-md mx-auto">We'll use this date to understand where you are in your postpartum journey.</p>
+<!-- Custom Date Picker Card -->
+<div class="custom-calendar rounded-2xl p-6 shadow-sm shadow-primary/5 w-full max-w-md border border-outline-variant/30 mb-section-gap">
+<h2 class="font-label-lg text-label-lg text-center text-on-surface mb-6 uppercase tracking-wider">When was your baby born?</h2>
+<div class="flex justify-between items-center mb-6">
+<button id="previous-month" type="button" aria-label="Previous month" class="p-2 rounded-full hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span id="calendar-month-year" class="font-body-md text-body-md font-semibold text-on-surface"></span>
+<button id="next-month" type="button" aria-label="Next month" class="p-2 rounded-full hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center mb-2">
+<div class="font-label-md text-label-md text-on-surface-variant py-2">S</div>
+<div class="font-label-md text-label-md text-on-surface-variant py-2">M</div>
+<div class="font-label-md text-label-md text-on-surface-variant py-2">T</div>
+<div class="font-label-md text-label-md text-on-surface-variant py-2">W</div>
+<div class="font-label-md text-label-md text-on-surface-variant py-2">T</div>
+<div class="font-label-md text-label-md text-on-surface-variant py-2">F</div>
+<div class="font-label-md text-label-md text-on-surface-variant py-2">S</div>
+</div>
+<div id="calendar-days" class="grid grid-cols-7 gap-1 text-center">
+</div>
+</div>
+</main>
+<!-- Bottom Actions & Progress -->
+<footer class="w-full max-w-2xl px-container-margin py-8 z-10 flex flex-col items-center gap-stack-lg">
+<button class="w-full sm:w-auto min-w-[200px] bg-primary text-on-primary font-label-lg text-label-lg py-4 px-8 rounded-full hover:bg-primary/90 transition-colors shadow-sm shadow-primary/10">Continue</button>
+<div class="w-full flex flex-col items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Step 2 of 4</span>
+<div class="w-32 h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="w-2/4 h-full bg-tertiary-container rounded-full"></div>
+</div>
+</div>
+</footer>
+
+<script type="module">
+import { requireAuth, upsertProfile } from '../js/supabase-client.js';
+
+(async () => {
+  const result = await requireAuth({ requireOnboarding: true });
+  if (!result) return;
+
+  const { user } = result;
+
+    let selectedDate = sessionStorage.getItem('eirene_baby_dob') || '';
+    let viewedMonth = new Date(2023, 8, 1);
+    const monthYearEl = document.querySelector('#calendar-month-year');
+    const daysEl = document.querySelector('#calendar-days');
+    const previousMonthBtn = document.querySelector('#previous-month');
+    const nextMonthBtn = document.querySelector('#next-month');
+    const today = new Date();
+    today.setHours(23, 59, 59, 999);
+
+    function renderCalendar() {
+        const year = viewedMonth.getFullYear();
+        const month = viewedMonth.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        monthYearEl.textContent = viewedMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        daysEl.replaceChildren();
+
+        for (let index = 0; index < firstDay; index += 1) {
+            daysEl.append(document.createElement('div'));
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+            const date = new Date(year, month, day);
+            const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const dateLabel = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = day;
+            button.dataset.date = dateKey;
+            button.className = 'date-btn w-10 h-10 rounded-full font-body-md text-body-md mx-auto transition-colors text-on-surface';
+            button.setAttribute('aria-label', dateLabel);
+
+            if (date > today) {
+                button.disabled = true;
+                button.classList.add('text-on-surface-variant', 'opacity-50', 'cursor-not-allowed');
+            } else if (dateKey === selectedDate) {
+                button.classList.add('selected', 'font-semibold');
+            }
+
+            button.addEventListener('click', () => {
+                selectedDate = dateKey;
+                sessionStorage.setItem('eirene_baby_dob', selectedDate);
+                renderCalendar();
+            });
+            daysEl.append(button);
+        }
+    }
+
+    previousMonthBtn.addEventListener('click', () => {
+        viewedMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() - 1, 1);
+        renderCalendar();
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+        const nextMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() + 1, 1);
+        if (nextMonth <= new Date(today.getFullYear(), today.getMonth(), 1)) {
+            viewedMonth = nextMonth;
+            renderCalendar();
+        }
+    });
+
+    renderCalendar();
+
+  // Wire Continue button
+  const footerBtn = document.querySelector('footer button');
+  if (footerBtn) {
+    footerBtn.addEventListener('click', async () => {
+            if (!selectedDate) return;
+            const { error } = await upsertProfile(user.id, { baby_birth_date: selectedDate });
+            if (error) {
+                console.error('Unable to save baby birth date:', error);
+                alert(`Unable to save the birth date: ${error.message}`);
+                return;
+            }
+      window.location.href = 'final.html';
+    });
+  }
+})();
+</script>
+</body>
+</html>

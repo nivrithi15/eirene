@@ -1,0 +1,789 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Eirene - Authentication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#c98f9a",
+                        "surface-tint": "#82505b",
+                        "outline-variant": "#d5c2c4",
+                        "outline": "#837375",
+                        "on-tertiary-container": "#2d3929",
+                        "secondary-fixed-dim": "#f3b6c9",
+                        "surface-container-low": "#faf1f2",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f8eff0",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#66394a",
+                        "primary-fixed": "#ffd9df",
+                        "surface": "#fff8f8",
+                        "on-surface": "#1e1b1c",
+                        "tertiary-fixed": "#d9e7d0",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#3e4a39",
+                        "surface-variant": "#e9e0e1",
+                        "on-secondary-container": "#7b4c5d",
+                        "surface-container-high": "#efe6e7",
+                        "inverse-surface": "#342f30",
+                        "tertiary": "#566250",
+                        "secondary-container": "#ffc1d5",
+                        "surface-bright": "#fff8f8",
+                        "tertiary-fixed-dim": "#bdcbb5",
+                        "primary": "#82505b",
+                        "surface-dim": "#e0d8d9",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e9e0e1",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#95a28e",
+                        "on-tertiary-fixed": "#141e10",
+                        "primary-fixed-dim": "#f5b6c1",
+                        "on-primary-container": "#532933",
+                        "secondary": "#815061",
+                        "on-background": "#1e1b1c",
+                        "on-secondary-fixed": "#330f1e",
+                        "on-primary-fixed": "#330f19",
+                        "background": "#fff8f8",
+                        "on-primary-fixed-variant": "#673943",
+                        "inverse-primary": "#f5b6c1",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f5eced",
+                        "secondary-fixed": "#ffd9e3",
+                        "on-surface-variant": "#514345"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "24px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "section-gap": "48px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.bg-pattern {
+    background-image: url(https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg);
+    background-size: cover;
+    background-position: center;
+    mix-blend-mode: multiply
+    }
+.bg-gradient-custom {
+    background: radial-gradient(circle at center, #F8EFE9 0%, #E8D3D8 100%)
+    }
+/* Inline error messages */
+.field-error {
+    color: #ba1a1a;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    margin-top: 4px;
+    display: none;
+}
+.field-error.visible {
+    display: block;
+}
+/* Input error state */
+input.error-input {
+    border-color: #ba1a1a !important;
+    box-shadow: 0 0 0 1px #ba1a1a !important;
+}
+/* Global form error banner */
+#signup-error, #login-error {
+    display: none;
+    background: #ffdad6;
+    color: #93000a;
+    border-radius: 0.5rem;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 12px;
+}
+#signup-error.visible, #login-error.visible {
+    display: block;
+}
+/* Success message */
+.success-msg {
+    display: none;
+    background: #d9e7d0;
+    color: #2d3929;
+    border-radius: 0.5rem;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 12px;
+}
+.success-msg.visible {
+    display: block;
+}
+/* Loading / Disabled button state */
+.btn-loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+</style>
+</head>
+<body class="bg-gradient-custom text-on-surface min-h-screen flex items-center justify-center font-body-md relative overflow-x-hidden">
+<!-- Background Pattern -->
+<div class="absolute inset-0 bg-pattern pointer-events-none z-0" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDhkUGBoki9rojuHBx1WNMae5A4byySs_VAz62_q5fiwCZx5OoWasTWkD4NSc5Z3zT-C6P4hdDrpJ9h9dj9g21N6QokqREAmrVVJLpmzMq0UhsSXOVjsKAfyG-E-B1utdoudgzfAwI8R1aRTDMzBhqI7K0W4epXFCyAmvcl9z2meyh6Yx3WRTmNNSTkIyj8HZDk9yJJXyJZ65yu1Xq5S51flIvxQBVMSBThxSgzKgojQk-e6DMtu0F5D7Ioq8yLCpM4ddA&quot;); background-size: cover; background-repeat: repeat; opacity: 0.4;"></div>
+<main class="w-full max-w-[1440px] min-h-screen flex flex-col items-center justify-center p-container-margin relative z-10">
+<!-- Branding Header -->
+<div class="flex flex-col items-center mb-stack-lg text-center">
+<img alt="Eirene Logo" class="w-48 mb-stack-sm drop-shadow-md" data-alt="Minimalist continuous line art logo of a woman and child surrounded by peony flowers, rendered in a dusty pink color on a warm ivory background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ7AjvcY1wnNW7f037xrZY9xXhk9-xoi-fwLgpYb5aCML91eGbA2zhP7F-ZZKwdJcgC2qdJGCGBoRVV9TYj04N2WMkZfncJQjb4irwSQnTfrODvt_xgIUwIN40asYEqJ-m2im8vuuGczmncYXuqdQmXI6MimOCHLjNVQoiC3xzoao2y0IxOFOclOp-8OrqIK8lUiHiW6PQrh6O_h8UEfiUdTrjXGlXTfNaZrtfXmv83qcshTpb_iKPhuid4LX2tNpcs0KxDmuDY4wWGMY">
+<p class="font-headline-lg text-secondary italic">She matters too</p>
+</div>
+<!-- Auth Card -->
+<div class="w-full max-w-md bg-[#F1E8E1] rounded-xl shadow-[0_8px_32px_rgba(130,80,91,0.1)] p-stack-lg border border-white/40 backdrop-blur-sm">
+<!-- Toggle -->
+<div class="flex p-1 bg-surface-container rounded-lg mb-stack-lg" id="auth-tabs">
+<button id="tab-login" class="flex-1 py-2 text-center rounded-md bg-transparent text-on-surface-variant font-label-lg transition-colors hover:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="showTab('login')">
+                    Log in
+                </button>
+<button id="tab-signup" class="flex-1 py-2 text-center rounded-md bg-primary-container text-on-primary-container font-label-lg shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="showTab('signup')">
+                    Create account
+                </button>
+</div>
+
+<!-- Sign Up Form -->
+<div id="signup-form">
+<h2 class="font-headline-md text-primary mb-stack-lg text-center">Create your space.</h2>
+<!-- Global error -->
+<div id="signup-error" role="alert"></div>
+<form class="space-y-stack-md" id="form-signup" novalidate>
+<div>
+<label class="block font-label-md uppercase tracking-wider text-primary mb-1" for="name">Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" id="name" name="name" placeholder="Jane Doe" type="text" autocomplete="name">
+<p class="field-error" id="name-error">Please enter your name.</p>
+</div>
+<div>
+<label class="block font-label-md uppercase tracking-wider text-primary mb-1" for="email">Email</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" id="email" name="email" placeholder="jane@example.com" type="email" autocomplete="email">
+<p class="field-error" id="email-error">Please enter a valid email address.</p>
+</div>
+<div>
+<label class="block font-label-md uppercase tracking-wider text-primary mb-1" for="password">Password</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" id="password" name="password" placeholder="••••••••" type="password" autocomplete="new-password">
+<p class="field-error" id="password-error">Password must be at least 6 characters.</p>
+</div>
+<div>
+<label class="block font-label-md uppercase tracking-wider text-primary mb-1" for="confirm-password">Confirm Password</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" id="confirm-password" name="confirm-password" placeholder="••••••••" type="password" autocomplete="new-password">
+<p class="field-error" id="confirm-password-error">Passwords do not match.</p>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-lg py-3 rounded-lg hover:bg-secondary transition-colors mt-stack-md flex justify-center items-center gap-2 shadow-sm" id="btn-signup" type="submit">
+                        Create my space
+                    </button>
+</form>
+</div>
+
+<!-- Login Form -->
+<div class="hidden" id="login-form">
+<h2 class="font-headline-md text-primary mb-stack-lg text-center">Welcome back.</h2>
+<!-- Global error -->
+<div id="login-error" role="alert"></div>
+<!-- Success message (e.g. password reset sent) -->
+<div class="success-msg" id="login-success"></div>
+<form class="space-y-stack-md" id="form-login" novalidate>
+<div>
+<label class="block font-label-md uppercase tracking-wider text-primary mb-1" for="login-email">Email</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" id="login-email" name="login-email" placeholder="jane@example.com" type="email" autocomplete="email">
+<p class="field-error" id="login-email-error">Please enter your email address.</p>
+</div>
+<div>
+<label class="block font-label-md uppercase tracking-wider text-primary mb-1" for="login-password">Password</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" id="login-password" name="login-password" placeholder="••••••••" type="password" autocomplete="current-password">
+</div>
+<p class="field-error" id="login-password-error">Please enter your password.</p>
+</div>
+<div class="flex items-center justify-between mt-stack-sm">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary bg-surface" type="checkbox" id="remember-me">
+<span class="font-body-md text-on-surface-variant text-sm">Remember me</span>
+</label>
+<button type="button" class="font-body-md text-sm text-primary hover:underline focus:outline-none" id="btn-forgot">Forgot password?</button>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-lg py-3 rounded-lg hover:bg-secondary transition-colors mt-stack-md shadow-sm" id="btn-login" type="submit">
+                        Continue
+                    </button>
+</form>
+</div>
+
+</div>
+<!-- Footer Note -->
+<p class="text-center font-body-md text-on-surface-variant mt-section-gap opacity-80">Your space is private and yours.</p>
+</main>
+
+<!-- Forgot Password Modal -->
+<div id="forgot-modal" class="fixed inset-0 z-50 flex items-center justify-center p-container-margin hidden">
+  <div class="absolute inset-0 bg-black/20 backdrop-blur-sm" id="forgot-overlay"></div>
+  <div class="relative w-full max-w-sm bg-[#F1E8E1] rounded-xl shadow-[0_8px_32px_rgba(130,80,91,0.15)] p-stack-lg border border-white/40 z-10">
+    <h3 class="font-headline-md text-primary mb-2 text-center">Reset your password</h3>
+    <p class="font-body-md text-on-surface-variant text-center mb-stack-lg text-sm">Enter your email and we'll send you a reset link.</p>
+    <div id="forgot-error" class="hidden" role="alert" style="background:#ffdad6;color:#93000a;border-radius:0.5rem;padding:10px 14px;font-size:14px;margin-bottom:12px;"></div>
+    <div id="forgot-success" class="hidden success-msg" style="display:none;background:#d9e7d0;color:#2d3929;border-radius:0.5rem;padding:10px 14px;font-size:14px;margin-bottom:12px;"></div>
+    <form id="form-forgot" novalidate>
+      <div class="mb-stack-md">
+        <label class="block font-label-md uppercase tracking-wider text-primary mb-1" for="forgot-email">Email</label>
+        <input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" id="forgot-email" type="email" placeholder="jane@example.com" autocomplete="email">
+        <p class="field-error" id="forgot-email-error">Please enter your email address.</p>
+      </div>
+      <button class="w-full bg-primary text-on-primary font-label-lg py-3 rounded-lg hover:bg-secondary transition-colors shadow-sm" id="btn-send-reset" type="submit">
+        Send reset link
+      </button>
+    </form>
+    <button class="mt-stack-md w-full text-center font-body-md text-on-surface-variant text-sm hover:text-primary transition-colors" id="btn-close-forgot">Cancel</button>
+  </div>
+</div>
+
+<script type="module">
+import { supabase, getSession } from './js/supabase-client.js';
+
+// ─── On page load: redirect if already logged in ─────────────────────────────
+(async () => {
+  const { session } = await getSession();
+  if (session) {
+    window.location.replace('dashboard.html');
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('msg') === 'check-email') {
+    showTab('login');
+    showSuccess('login-success', 'Check your email for a password reset link.');
+  }
+})();
+
+// ─── Tab switching ────────────────────────────────────────────────────────────
+window.showTab = function(tab) {
+  const signupForm = document.getElementById('signup-form');
+  const loginForm  = document.getElementById('login-form');
+  const tabLogin   = document.getElementById('tab-login');
+  const tabSignup  = document.getElementById('tab-signup');
+
+  const activeClasses   = ['bg-primary-container', 'text-on-primary-container', 'shadow-sm'];
+  const inactiveClasses = ['bg-transparent', 'text-on-surface-variant'];
+
+  if (tab === 'signup') {
+    signupForm.classList.remove('hidden');
+    loginForm.classList.add('hidden');
+    tabSignup.classList.add(...activeClasses);
+    tabSignup.classList.remove(...inactiveClasses);
+    tabLogin.classList.remove(...activeClasses);
+    tabLogin.classList.add(...inactiveClasses);
+  } else {
+    loginForm.classList.remove('hidden');
+    signupForm.classList.add('hidden');
+    tabLogin.classList.add(...activeClasses);
+    tabLogin.classList.remove(...inactiveClasses);
+    tabSignup.classList.remove(...activeClasses);
+    tabSignup.classList.add(...inactiveClasses);
+  }
+};
+
+// ─── Generic UI helpers ───────────────────────────────────────────────────────
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('visible');
+}
+function clearError(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = '';
+  el.classList.remove('visible');
+}
+function markInputError(inputId, errorId, msg) {
+  document.getElementById(inputId)?.classList.add('error-input');
+  showError(errorId, msg);
+}
+function clearInputError(inputId, errorId) {
+  document.getElementById(inputId)?.classList.remove('error-input');
+  clearError(errorId);
+}
+function showSuccess(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  el.classList.add('visible');
+}
+function setLoading(btnId, loading, defaultText) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  if (loading) {
+    btn.textContent = 'Please wait…';
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+  } else {
+    btn.textContent = defaultText;
+    btn.classList.remove('btn-loading');
+    btn.disabled = false;
+  }
+}
+function clearAllSignupErrors() {
+  ['name', 'email', 'password', 'confirm-password'].forEach(f => {
+    clearInputError(f, f + '-error');
+  });
+  clearError('signup-error');
+}
+function clearAllLoginErrors() {
+  ['login-email', 'login-password'].forEach(f => {
+    clearInputError(f, f + '-error');
+  });
+  clearError('login-error');
+}
+
+// ─── Rate-limit / email cooldown helpers ─────────────────────────────────────
+const COOLDOWN_MS = 60_000; // 60-second cooldown
+
+function cooldownKey(type, email) {
+  return `eirene_${type}_cooldown_${email.trim().toLowerCase()}`;
+}
+
+function remainingCooldownSeconds(type, email) {
+  if (!email) return 0;
+  const ts = Number(localStorage.getItem(cooldownKey(type, email)) || 0);
+  if (!ts) return 0;
+  const remaining = Math.ceil((COOLDOWN_MS - (Date.now() - ts)) / 1000);
+  return remaining > 0 ? remaining : 0;
+}
+
+function recordEmailSent(type, email) {
+  if (!email) return;
+  localStorage.setItem(cooldownKey(type, email), String(Date.now()));
+}
+
+/**
+ * Handle Supabase errors cleanly without exposing raw strings.
+ * Explicitly formats rate limit errors to the required calm Eirene message:
+ * "Too many email requests. Please wait a moment before trying again."
+ */
+function friendlyAuthError(error) {
+  const raw = (error?.message || '').toLowerCase();
+  const status = error?.status || 0;
+
+  if (
+    status === 429 ||
+    /rate.?limit|too many|email.*request|over.*limit|exceeded|security purposes/i.test(raw)
+  ) {
+    return 'Too many email requests. Please wait a moment before trying again.';
+  }
+  if (/invalid.*email|email.*invalid/i.test(raw)) {
+    return "That email address doesn't look right. Please double-check it.";
+  }
+  if (/invalid.*password|password.*incorrect|wrong.*password|invalid login credentials/i.test(raw)) {
+    return 'Incorrect email or password. Please try again.';
+  }
+  if (/user.*not.*found|no user/i.test(raw)) {
+    return 'Incorrect email or password. Please try again.';
+  }
+  if (/email.*confirm|not.*confirm|unconfirmed/i.test(raw)) {
+    return 'Please confirm your email address first. Check your inbox for the verification link.';
+  }
+  if (/already.*registered|already.*exists|user.*exists/i.test(raw)) {
+    return 'An account with this email already exists. Try logging in instead.';
+  }
+  if (/network|fetch|connect/i.test(raw)) {
+    return 'Unable to connect right now. Please check your internet connection and try again.';
+  }
+  return 'Something went wrong. Please try again in a moment.';
+}
+
+const _cooldownTimers = new Map();
+
+/**
+ * Runs a 60-second countdown on a button. Disables button, shows remaining seconds,
+ * and restores state when the countdown expires.
+ */
+function startCooldownTimer(type, email, btnId, defaultLabel, onEnd) {
+  if (_cooldownTimers.has(btnId)) {
+    clearInterval(_cooldownTimers.get(btnId));
+    _cooldownTimers.delete(btnId);
+  }
+
+  function tick() {
+    const el = document.getElementById(btnId);
+    if (!el) {
+      if (_cooldownTimers.has(btnId)) {
+        clearInterval(_cooldownTimers.get(btnId));
+        _cooldownTimers.delete(btnId);
+      }
+      return;
+    }
+
+    const secs = remainingCooldownSeconds(type, email);
+
+    if (secs <= 0) {
+      if (_cooldownTimers.has(btnId)) {
+        clearInterval(_cooldownTimers.get(btnId));
+        _cooldownTimers.delete(btnId);
+      }
+      el.textContent = defaultLabel;
+      el.disabled = false;
+      el.classList.remove('btn-loading');
+      if (onEnd) onEnd();
+      return;
+    }
+
+    el.textContent = `${defaultLabel} (${secs}s)`;
+    el.disabled = true;
+    el.classList.add('btn-loading');
+  }
+
+  tick();
+  const timer = setInterval(tick, 1000);
+  _cooldownTimers.set(btnId, timer);
+}
+
+// ─── Sign Up ──────────────────────────────────────────────────────────────────
+document.getElementById('form-signup').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearAllSignupErrors();
+
+  const name     = document.getElementById('name').value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm  = document.getElementById('confirm-password').value;
+
+  let valid = true;
+  if (!name) { markInputError('name', 'name-error', 'Please enter your name.'); valid = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { markInputError('email', 'email-error', 'Please enter a valid email address.'); valid = false; }
+  if (!password || password.length < 6) { markInputError('password', 'password-error', 'Password must be at least 6 characters.'); valid = false; }
+  if (password !== confirm) { markInputError('confirm-password', 'confirm-password-error', 'Passwords do not match.'); valid = false; }
+  if (!valid) return;
+
+  // Prevent repeated rapid requests client-side
+  if (remainingCooldownSeconds('verify', email) > 0) {
+    showError('signup-error', 'Too many email requests. Please wait a moment before trying again.');
+    startCooldownTimer('verify', email, 'btn-signup', 'Create my space', () => clearError('signup-error'));
+    return;
+  }
+
+  setLoading('btn-signup', true, 'Create my space');
+
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { data: { display_name: name } }
+  });
+
+  setLoading('btn-signup', false, 'Create my space');
+
+  if (error) {
+    recordEmailSent('verify', email);
+    showError('signup-error', friendlyAuthError(error));
+    startCooldownTimer('verify', email, 'btn-signup', 'Create my space', () => clearError('signup-error'));
+    return;
+  }
+
+  if (name) sessionStorage.setItem('eirene_display_name', name);
+
+  if (data.session) {
+    // Email confirmation disabled -> navigate directly
+    window.location.replace('onboarding/onboarding.html');
+  } else {
+    // Email confirmation required -> show verification screen with 60s cooldown resend
+    recordEmailSent('verify', email);
+    showEmailConfirmationScreen(email);
+  }
+});
+
+function showEmailConfirmationScreen(email) {
+  const signupSection = document.getElementById('signup-form');
+  signupSection.innerHTML = `
+    <div class="text-center py-6" id="confirm-email-screen">
+      <span class="material-symbols-outlined text-primary mb-4 block" style="font-size:48px;font-variation-settings:'FILL' 1">mark_email_read</span>
+      <h2 class="font-headline-md text-primary mb-stack-md">Check your inbox</h2>
+      <p class="font-body-md text-on-surface-variant mb-stack-md">We've sent a confirmation link to <strong>${email}</strong>.<br>Click it to activate your account, then come back to log in.</p>
+      <p class="font-label-md text-on-surface-variant mb-stack-lg" style="font-size:13px;">Didn't receive it? Check your spam folder, or resend below.</p>
+      <div id="resend-verify-error" style="display:none;background:#ffdad6;color:#93000a;border-radius:0.5rem;padding:10px 14px;font-size:14px;margin-bottom:12px;" role="alert"></div>
+      <div id="resend-verify-success" style="display:none;background:#d9e7d0;color:#2d3929;border-radius:0.5rem;padding:10px 14px;font-size:14px;margin-bottom:12px;"></div>
+      <button id="btn-resend-verify" class="w-full bg-surface-container border border-outline-variant text-primary font-label-lg py-3 rounded-lg hover:bg-surface-variant transition-colors shadow-sm mb-stack-md btn-loading" disabled>Resend email</button>
+      <button onclick="showTab('login')" class="w-full bg-primary text-on-primary font-label-lg py-3 rounded-lg hover:bg-secondary transition-colors shadow-sm">Go to Log in</button>
+    </div>
+  `;
+
+  // Start 60-second cooldown on the resend button immediately
+  startCooldownTimer('verify', email, 'btn-resend-verify', 'Resend email');
+
+  document.getElementById('btn-resend-verify').addEventListener('click', async () => {
+    if (remainingCooldownSeconds('verify', email) > 0) {
+      const errEl = document.getElementById('resend-verify-error');
+      errEl.textContent = 'Too many email requests. Please wait a moment before trying again.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    const errEl = document.getElementById('resend-verify-error');
+    const sucEl = document.getElementById('resend-verify-success');
+    errEl.style.display = 'none'; errEl.textContent = '';
+    sucEl.style.display = 'none'; sucEl.textContent = '';
+
+    setLoading('btn-resend-verify', true, 'Resend email');
+
+    const { error } = await supabase.auth.resend({ type: 'signup', email });
+
+    setLoading('btn-resend-verify', false, 'Resend email');
+
+    if (error) {
+      recordEmailSent('verify', email);
+      errEl.textContent = friendlyAuthError(error);
+      errEl.style.display = 'block';
+      startCooldownTimer('verify', email, 'btn-resend-verify', 'Resend email', () => {
+        errEl.style.display = 'none';
+      });
+      return;
+    }
+
+    recordEmailSent('verify', email);
+    sucEl.textContent = 'Verification email resent! Check your inbox.';
+    sucEl.style.display = 'block';
+    startCooldownTimer('verify', email, 'btn-resend-verify', 'Resend email', () => {
+      sucEl.style.display = 'none';
+    });
+  });
+
+  showTab('signup');
+}
+
+// ─── Log In ───────────────────────────────────────────────────────────────────
+document.getElementById('form-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearAllLoginErrors();
+
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const remember = document.getElementById('remember-me').checked;
+
+  let valid = true;
+  if (!email) { markInputError('login-email', 'login-email-error', 'Please enter your email address.'); valid = false; }
+  if (!password) { markInputError('login-password', 'login-password-error', 'Please enter your password.'); valid = false; }
+  if (!valid) return;
+
+  setLoading('btn-login', true, 'Continue');
+
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+  setLoading('btn-login', false, 'Continue');
+
+  if (error) {
+    showError('login-error', friendlyAuthError(error));
+    return;
+  }
+
+  if (!remember) {
+    sessionStorage.setItem('eirene_no_persist', '1');
+  } else {
+    sessionStorage.removeItem('eirene_no_persist');
+  }
+
+  const userId = data.user.id;
+  let onboardingComplete = false;
+  try {
+    const { data: profile } = await supabase.from('profiles').select('onboarding_complete').eq('id', userId).single();
+    onboardingComplete = profile?.onboarding_complete === true;
+  } catch {
+    onboardingComplete = localStorage.getItem('eirene_onboarding_complete') === 'true';
+  }
+
+  window.location.replace(onboardingComplete ? 'dashboard.html' : 'onboarding/onboarding.html');
+});
+
+// ─── Forgot Password modal ────────────────────────────────────────────────────
+const forgotModal   = document.getElementById('forgot-modal');
+const forgotOverlay = document.getElementById('forgot-overlay');
+
+document.getElementById('btn-forgot').addEventListener('click', () => {
+  const currentLoginEmail = document.getElementById('login-email').value.trim();
+  const forgotInput = document.getElementById('forgot-email');
+  if (currentLoginEmail) {
+    forgotInput.value = currentLoginEmail;
+  }
+  forgotModal.classList.remove('hidden');
+  forgotInput.focus();
+
+  // If a cooldown is still active for this email, reflect it on the button
+  const email = forgotInput.value.trim();
+  if (email && remainingCooldownSeconds('reset', email) > 0) {
+    startCooldownTimer('reset', email, 'btn-send-reset', 'Send reset link');
+  }
+});
+
+function closeForgotModal() {
+  forgotModal.classList.add('hidden');
+  clearInputError('forgot-email', 'forgot-email-error');
+  const errEl = document.getElementById('forgot-error');
+  const sucEl = document.getElementById('forgot-success');
+  errEl.classList.add('hidden'); errEl.textContent = '';
+  sucEl.classList.add('hidden'); sucEl.style.display = 'none'; sucEl.textContent = '';
+  document.getElementById('form-forgot').style.display = '';
+  document.getElementById('forgot-resend-section')?.remove();
+}
+
+document.getElementById('btn-close-forgot').addEventListener('click', closeForgotModal);
+forgotOverlay.addEventListener('click', closeForgotModal);
+
+document.getElementById('form-forgot').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById('forgot-email').value.trim();
+  clearInputError('forgot-email', 'forgot-email-error');
+
+  const errEl = document.getElementById('forgot-error');
+  const sucEl = document.getElementById('forgot-success');
+  errEl.classList.add('hidden'); errEl.textContent = '';
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    markInputError('forgot-email', 'forgot-email-error', 'Please enter a valid email address.');
+    return;
+  }
+
+  // Pre-flight check to prevent rapid requests
+  if (remainingCooldownSeconds('reset', email) > 0) {
+    errEl.textContent = 'Too many email requests. Please wait a moment before trying again.';
+    errEl.classList.remove('hidden');
+    startCooldownTimer('reset', email, 'btn-send-reset', 'Send reset link', () => errEl.classList.add('hidden'));
+    return;
+  }
+
+  setLoading('btn-send-reset', true, 'Send reset link');
+
+  const redirectUrl = window.location.origin + '/reset-password.html';
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: redirectUrl
+  });
+
+  setLoading('btn-send-reset', false, 'Send reset link');
+
+  if (error) {
+    recordEmailSent('reset', email);
+    errEl.textContent = friendlyAuthError(error);
+    errEl.classList.remove('hidden');
+    startCooldownTimer('reset', email, 'btn-send-reset', 'Send reset link', () => errEl.classList.add('hidden'));
+    return;
+  }
+
+  recordEmailSent('reset', email);
+  sucEl.textContent = 'Reset link sent! Check your email inbox.';
+  sucEl.style.display = 'block';
+  sucEl.classList.remove('hidden');
+  document.getElementById('form-forgot').style.display = 'none';
+
+  showForgotResendControls(email);
+});
+
+function showForgotResendControls(email) {
+  document.getElementById('forgot-resend-section')?.remove();
+
+  const card = forgotModal.querySelector('.z-10');
+  const section = document.createElement('div');
+  section.id = 'forgot-resend-section';
+  section.innerHTML = `
+    <div id="forgot-resend-error" style="display:none;background:#ffdad6;color:#93000a;border-radius:0.5rem;padding:10px 14px;font-size:14px;margin-bottom:12px;" role="alert"></div>
+    <button
+      id="btn-resend-reset"
+      class="mt-stack-sm w-full bg-surface-container border border-outline-variant text-primary font-label-lg py-3 rounded-lg hover:bg-surface-variant transition-colors shadow-sm btn-loading"
+      disabled
+    >Resend reset link</button>
+    <button
+      id="btn-forgot-back"
+      class="mt-stack-md w-full text-center font-body-md text-on-surface-variant text-sm hover:text-primary transition-colors"
+    >Try a different email</button>
+  `;
+  card.appendChild(section);
+
+  startCooldownTimer('reset', email, 'btn-resend-reset', 'Resend reset link');
+
+  document.getElementById('btn-resend-reset').addEventListener('click', async () => {
+    if (remainingCooldownSeconds('reset', email) > 0) {
+      const resendErrEl = document.getElementById('forgot-resend-error');
+      resendErrEl.textContent = 'Too many email requests. Please wait a moment before trying again.';
+      resendErrEl.style.display = 'block';
+      return;
+    }
+
+    const resendErrEl = document.getElementById('forgot-resend-error');
+    const sucEl       = document.getElementById('forgot-success');
+    resendErrEl.style.display = 'none'; resendErrEl.textContent = '';
+
+    setLoading('btn-resend-reset', true, 'Resend reset link');
+
+    const redirectUrl = window.location.origin + '/reset-password.html';
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: redirectUrl
+    });
+
+    setLoading('btn-resend-reset', false, 'Resend reset link');
+
+    if (error) {
+      recordEmailSent('reset', email);
+      resendErrEl.textContent = friendlyAuthError(error);
+      resendErrEl.style.display = 'block';
+      startCooldownTimer('reset', email, 'btn-resend-reset', 'Resend reset link', () => {
+        resendErrEl.style.display = 'none';
+      });
+      return;
+    }
+
+    recordEmailSent('reset', email);
+    sucEl.textContent = 'Reset link resent! Check your email inbox.';
+    startCooldownTimer('reset', email, 'btn-resend-reset', 'Resend reset link');
+  });
+
+  document.getElementById('btn-forgot-back').addEventListener('click', () => {
+    document.getElementById('forgot-resend-section')?.remove();
+    const sucEl = document.getElementById('forgot-success');
+    sucEl.classList.add('hidden'); sucEl.style.display = 'none'; sucEl.textContent = '';
+    const formEl = document.getElementById('form-forgot');
+    if (formEl) formEl.style.display = '';
+    document.getElementById('forgot-email').value = '';
+    document.getElementById('forgot-email').focus();
+  });
+}
+</script>
+
+</body>
+</html>

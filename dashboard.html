@@ -1,0 +1,505 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Eirene Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#c98f9a",
+                        "tertiary-fixed": "#d9e7d0",
+                        "inverse-primary": "#f5b6c1",
+                        "inverse-surface": "#342f30",
+                        "on-tertiary-fixed-variant": "#3e4a39",
+                        "surface-container-highest": "#e9e0e1",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#e0d8d9",
+                        "surface-container-high": "#efe6e7",
+                        "on-surface-variant": "#514345",
+                        "on-secondary-fixed-variant": "#66394a",
+                        "on-primary-fixed-variant": "#673943",
+                        "surface-bright": "#fff8f8",
+                        "primary": "#82505b",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#95a28e",
+                        "tertiary-fixed-dim": "#bdcbb5",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1e1b1c",
+                        "outline": "#837375",
+                        "surface-container": "#f5eced",
+                        "primary-fixed-dim": "#f5b6c1",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1e1b1c",
+                        "on-tertiary-fixed": "#141e10",
+                        "outline-variant": "#d5c2c4",
+                        "secondary": "#815061",
+                        "surface-container-low": "#faf1f2",
+                        "inverse-on-surface": "#f8eff0",
+                        "surface-tint": "#82505b",
+                        "on-tertiary-container": "#2d3929",
+                        "surface-variant": "#e9e0e1",
+                        "secondary-fixed": "#ffd9e3",
+                        "secondary-fixed-dim": "#f3b6c9",
+                        "primary-fixed": "#ffd9df",
+                        "on-primary-container": "#532933",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#ffc1d5",
+                        "on-primary-fixed": "#330f19",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#7b4c5d",
+                        "background": "#fff8f8",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#566250",
+                        "on-secondary-fixed": "#330f1e",
+                        "surface": "#fff8f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "24px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #FAF7F2; } /* Warm Ivory Override */
+        .card-bg { background-color: #F1E8E1; } /* Warm Beige */
+        .text-deep-plum { color: #542A3A; }
+        .bg-deep-plum { background-color: #542A3A; }
+        .text-dusty-pink { color: #C98F9A; }
+        .bg-dusty-pink { background-color: #C98F9A; }
+        
+        .glass-card {
+            background: rgba(241, 232, 225, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased min-h-screen pb-section-gap"><div class="fixed inset-0 pointer-events-none opacity-5 z-0" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuD4ChrSja9ykwDdsGz2F2dqb6kvtP3RRz5Pipb5o0DkAEyBAnMM1cUvt8ENu1c-9pNJh4oR6wcSzMhAkZsUo7CcegKxX1FcYq42zKZMF4BNoNQFkdWB2_O32eip5B7tJIugRuiayJcDxUOZVXmJaGdaQ73C4fyCSmshgNB6NOVJg67JYWjHaSgcekvyxuFNhdL74AuaNidqZ3l7NcU7SwvpJT8p4wSmQDUa_pRvd_mz0SDqFxfwmTQMHA4bys4Za9cidT8&quot;); background-repeat: repeat; background-size: 400px;"></div>
+<!-- TopNavBar (Web Only) -->
+<nav class="hidden md:flex fixed top-0 w-full z-50 justify-between items-center px-container-margin py-stack-md max-w-7xl mx-auto left-0 right-0 glass-card">
+<div class="flex items-center gap-stack-sm">
+<img alt="Eirene Logo" class="h-10 w-10 object-contain rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6Uw1W-AZLDtHVWngji9H4cYx2d4bwCsmbVXn70twdQudAUQwLtVt1MFv7idprbJvVg19CG_EzzMeMhwARCwoWAv3WDlq-lnREuKrxT6eKLXo41JgaewiXu_g88WX3nMtC7vijkwc1sfjD6htcUm-rtrI_yS0iLbg9uYAUKzpmfrTRgyc5xPW441f17IvxBMCal0zIaOiMJjfpo5FdFWBMIjh-Fk-_vg4g8rzvQHhvx46wTkm4hWn37YJ0RlEZiWABgvQ">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-semibold text-deep-plum">Eirene</span>
+<span class="font-label-md text-label-md text-dusty-pink">She Matters Too</span>
+</div>
+</div>
+<div class="flex gap-stack-lg font-label-lg text-label-lg">
+<a class="text-deep-plum font-semibold border-b-2 border-deep-plum pb-1" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-deep-plum transition-colors duration-200" href="eirenejournal/index.html">Journal</a>
+<a class="text-on-surface-variant hover:text-deep-plum transition-colors duration-200" href="trends.html">Trends</a>
+<a class="text-on-surface-variant hover:text-deep-plum transition-colors duration-200" href="about.html">About</a>
+</div>
+<div class="flex items-center gap-gutter">
+<button aria-label="Notifications" class="text-on-surface-variant hover:text-deep-plum transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<a href="profile-settings.html" aria-label="Profile settings" title="Profile settings" class="text-on-surface-variant hover:text-deep-plum transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</a>
+<button id="btn-profile-picture" type="button" aria-label="Change profile picture" class="relative h-10 w-10 rounded-full group">
+<img id="profile-picture" alt="User profile" class="h-10 w-10 rounded-full object-cover border border-outline-variant" data-alt="A refined, minimalist headshot of a woman softly lit in a bright, modern indoor setting, embodying calm feminine maturity. Neutral tones, editorial wellness aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA851yCgb55Rrl0rf9UUsP1e0wW14PyPSvzBWgHWstDoi_qVIGqAeHqtvnZP5cyAtOv_x91qtfzIUzCRcu2TwEP2YJiX-CdaDOmdd_sy4skOP_NoVq5LMHiKJp_eTKz3J1VQDnIHqdWTac1-PywzkZC0fnU8TGZIGeKVjmDLke-6ud454AdIO0yVk1FdtRiC1_4M5G-tVaUkxNISCOVwXTzFeLaHB0G336v2p9ZWho3pklztOEyKsu4HA">
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center rounded-full bg-deep-plum/75 text-white opacity-0 group-hover:opacity-100 transition-opacity text-base">photo_camera</span>
+</button>
+<input id="profile-picture-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
+<a href="check-in.html" class="bg-deep-plum text-on-primary font-label-lg text-label-lg px-6 py-2 rounded-full hover:opacity-90 transition-opacity">Check in</a>
+<button id="btn-logout" class="text-on-surface-variant hover:text-deep-plum transition-colors duration-200 font-label-lg text-label-lg border border-outline-variant rounded-full px-4 py-1.5 text-sm" title="Sign out">
+  <span class="material-symbols-outlined text-sm align-middle mr-1" style="font-size:16px">logout</span>Sign out
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-container-margin pt-[120px] md:pt-[140px] grid grid-cols-1 md:grid-cols-12 gap-gutter relative z-10">
+<!-- Header Section -->
+<header class="md:col-span-12 mb-stack-lg">
+<p id="postpartum-week" class="font-label-lg text-label-lg text-outline mb-unit uppercase tracking-widest">Postpartum week --</p>
+<h1 class="font-display-lg text-display-lg text-deep-plum mb-stack-sm">Good morning, Jane.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Take a deep breath. This space is just for you.</p>
+</header>
+<!-- Hero Card (Bento Item 1) -->
+<div class="md:col-span-8 card-bg rounded-xl p-stack-lg relative overflow-hidden flex flex-col justify-center min-h-[300px]">
+<!-- Organic Decoration -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-dusty-pink opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 right-10 w-40 h-40 bg-tertiary-container opacity-30 rounded-full blur-2xl"></div>
+<div class="relative z-10 max-w-md">
+<h2 class="font-headline-lg text-headline-lg text-deep-plum mb-stack-sm">How are YOU feeling today?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg">Take a moment to center yourself. Your wellbeing is the foundation.</p>
+<a href="check-in.html" class="bg-deep-plum text-on-primary font-label-lg text-label-lg px-8 py-3 rounded-full hover:opacity-90 transition-opacity inline-flex items-center gap-unit w-fit shadow-[0_4px_14px_rgba(84,42,58,0.15)]">
+<span class="material-symbols-outlined text-sm" data-icon="favorite">favorite</span>
+                    Start Check-in
+                </a>
+</div>
+</div>
+<!-- Daily Support Message (Bento Item 2) -->
+<div class="md:col-span-4 bg-[#f8f2f3] rounded-xl p-stack-lg flex flex-col justify-center items-center text-center relative overflow-hidden border border-surface-container-highest">
+<span class="material-symbols-outlined text-dusty-pink text-4xl mb-stack-sm opacity-50" data-icon="spa">spa</span>
+<p class="font-headline-md text-headline-md text-deep-plum italic leading-relaxed">
+                "You don't have to have everything figured out today."
+            </p>
+</div>
+<!-- Wellbeing Snapshot Cards -->
+<div class="md:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-gutter mt-stack-md">
+<!-- Mood -->
+<div class="card-bg rounded-xl p-stack-md flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-stack-sm">
+<span class="material-symbols-outlined" data-icon="mood">mood</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-deep-plum mb-unit">Mood</h3>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden mt-auto">
+<div class="bg-tertiary-container h-full w-3/4 rounded-full"></div>
+</div>
+<p class="font-label-md text-label-md text-outline mt-unit">Feeling calm</p>
+</div>
+<!-- Sleep -->
+<div class="card-bg rounded-xl p-stack-md flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 rounded-full bg-[#e8e0f0] text-[#4a3a6a] flex items-center justify-center mb-stack-sm">
+<span class="material-symbols-outlined" data-icon="bedtime">bedtime</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-deep-plum mb-unit">Rest</h3>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden mt-auto">
+<div class="bg-[#8b7b9b] h-full w-1/2 rounded-full"></div>
+</div>
+<p class="font-label-md text-label-md text-outline mt-unit">Fragmented</p>
+</div>
+<!-- Energy -->
+<div class="card-bg rounded-xl p-stack-md flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 rounded-full bg-[#fdf5d3] text-[#7a6b2c] flex items-center justify-center mb-stack-sm">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-deep-plum mb-unit">Energy</h3>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden mt-auto">
+<div class="bg-[#d4c57c] h-full w-2/3 rounded-full"></div>
+</div>
+<p class="font-label-md text-label-md text-outline mt-unit">Steady</p>
+</div>
+<!-- Emotional -->
+<div class="card-bg rounded-xl p-stack-md flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-stack-sm opacity-60">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-deep-plum mb-unit">Emotional</h3>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden mt-auto">
+<div class="bg-primary h-full w-full rounded-full opacity-60"></div>
+</div>
+<p class="font-label-md text-label-md text-outline mt-unit">Present</p>
+</div>
+</div>
+<!-- Today's Wellbeing -->
+<section class="md:col-span-12 card-bg rounded-xl p-stack-lg mt-stack-md" aria-labelledby="today-wellbeing-title">
+<div class="flex flex-wrap justify-between items-center gap-stack-sm mb-stack-md">
+<div>
+<h2 id="today-wellbeing-title" class="font-headline-md text-headline-md text-deep-plum">Today's wellbeing</h2>
+<p id="today-check-in-status" class="font-body-md text-body-md text-on-surface-variant mt-unit">A small moment for yourself.</p>
+</div>
+<a id="today-check-in-action" href="check-in.html" class="bg-deep-plum text-on-primary font-label-lg text-label-lg px-6 py-2 rounded-full hover:opacity-90 transition-opacity">Check in</a>
+</div>
+<div id="today-check-in-summary" class="grid grid-cols-2 md:grid-cols-4 gap-gutter"></div>
+</section>
+<!-- Recent Wellbeing -->
+<section class="md:col-span-12 card-bg rounded-xl p-stack-lg mt-stack-md" aria-labelledby="recent-wellbeing-title">
+<h2 id="recent-wellbeing-title" class="font-headline-md text-headline-md text-deep-plum mb-stack-md">Recent wellbeing</h2>
+<p id="recent-wellbeing-message" class="font-body-md text-body-md text-on-surface-variant mb-stack-md"></p>
+<div id="recent-check-ins" class="space-y-stack-sm">
+<p class="font-body-md text-body-md text-on-surface-variant">Your recent check-ins will appear here.</p>
+</div>
+</section>
+<!-- Recent Trends & Shortcuts -->
+<div class="md:col-span-12 grid grid-cols-1 md:grid-cols-12 gap-gutter mt-section-gap">
+<!-- Trends Chart Area -->
+<div class="md:col-span-7 card-bg rounded-xl p-stack-lg">
+<div class="flex justify-between items-center mb-stack-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-deep-plum">Your recent patterns</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-unit">A gentle look at how you've been feeling.</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="insights">insights</span>
+</div>
+<!-- Conceptual Minimal Chart -->
+<div class="w-full h-48 mt-stack-md relative border-b border-l border-surface-container-highest pt-4 pr-4">
+<svg class="w-full h-full overflow-visible preserve-3d" preserveAspectRatio="none" viewBox="0 0 100 50">
+<path class="opacity-80" d="M0,40 Q10,20 20,35 T40,25 T60,30 T80,15 T100,20" fill="none" stroke="#542A3A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path class="opacity-20" d="M0,40 Q10,20 20,35 T40,25 T60,30 T80,15 T100,20 L100,50 L0,50 Z" fill="url(#gradientPink)"></path>
+<defs>
+<linearGradient id="gradientPink" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#C98F9A" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#C98F9A" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<!-- Data Points -->
+<circle cx="0" cy="40" fill="#542A3A" r="1.5"></circle>
+<circle cx="20" cy="35" fill="#542A3A" r="1.5"></circle>
+<circle cx="40" cy="25" fill="#542A3A" r="1.5"></circle>
+<circle cx="60" cy="30" fill="#542A3A" r="1.5"></circle>
+<circle cx="80" cy="15" fill="#542A3A" r="1.5"></circle>
+<circle cx="100" cy="20" fill="#542A3A" r="1.5"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-unit font-label-md text-label-md text-outline">
+<span class="">Mon</span>
+<span class="">Wed</span>
+<span class="">Fri</span>
+<span class="">Sun</span>
+</div>
+</div>
+<!-- Shortcuts Space -->
+<div class="md:col-span-5 flex flex-col gap-gutter">
+<a class="flex-1 card-bg rounded-xl p-stack-md flex items-center gap-stack-md hover:bg-surface-container-highest transition-colors group" href="eirenejournal/index.html">
+<div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm text-dusty-pink group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="edit_note">edit_note</span>
+</div>
+<div>
+<h4 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-deep-plum">Write in your journal</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Release your thoughts.</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline group-hover:text-deep-plum" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="flex-1 card-bg rounded-xl p-stack-md flex items-center gap-stack-md hover:bg-surface-container-highest transition-colors group relative overflow-hidden" href="chat.html">
+<div class="absolute right-0 top-0 w-32 h-32 bg-secondary-container opacity-10 rounded-bl-full pointer-events-none"></div>
+<div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm text-[#82505b] group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="forum">forum</span>
+</div>
+<div>
+<h4 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-deep-plum">Talk to Eirene</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Guided compassionate chat.</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline group-hover:text-deep-plum" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface-container-low dark:bg-inverse-surface shadow-[0_-4px_20px_rgba(130,80,91,0.05)] rounded-t-xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-5 py-1.5 hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<!-- Journal -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all" href="eirenejournal/index.html">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-label-md text-label-md mt-1">Journal</span>
+</a>
+<!-- Chat -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all" href="chat.html">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-md text-label-md mt-1">Chat</span>
+</a>
+<!-- Trends -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all" href="trends.html">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label-md text-label-md mt-1">Trends</span>
+</a>
+</nav>
+
+<script type="module">
+import { getProfile, getRecentCheckIns, getTodayCheckIn, deleteCheckIn, requireDashboard, signOut, updateProfilePicture, upsertProfile } from './js/supabase-client.js';
+import { decodeCheckInNotes, getRecentTrend } from './js/checkin.js';
+import { getCloudinaryConfig, getProfilePhotoUrl, uploadProfilePhoto } from './js/cloudinary-client.js';
+
+(async () => {
+  // Protect this page
+  const result = await requireDashboard();
+  if (!result) return;
+
+  const { user } = result;
+    const profilePicture = document.getElementById('profile-picture');
+    const profilePictureButton = document.getElementById('btn-profile-picture');
+    const profilePictureInput = document.getElementById('profile-picture-input');
+    const defaultProfilePicture = profilePicture?.src || '';
+
+    const { data: profile } = await getProfile(user.id);
+    if ((profile?.avatar_url || user.user_metadata?.avatar_url) && profilePicture) {
+        profilePicture.src = getProfilePhotoUrl(profile?.avatar_url || user.user_metadata?.avatar_url);
+    }
+
+        const postpartumWeekEl = document.getElementById('postpartum-week');
+        const babyDob = profile?.baby_birth_date || sessionStorage.getItem('eirene_baby_dob');
+        const babyDobDate = babyDob ? new Date(`${babyDob}T00:00:00`) : null;
+        if (postpartumWeekEl && babyDobDate && !Number.isNaN(babyDobDate.getTime())) {
+            const today = new Date();
+            const todayAtMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            const birthAtMidnight = new Date(babyDobDate.getFullYear(), babyDobDate.getMonth(), babyDobDate.getDate());
+            const daysSinceBirth = Math.floor((todayAtMidnight - birthAtMidnight) / (1000 * 60 * 60 * 24));
+            if (daysSinceBirth >= 0) {
+                const postpartumWeek = Math.floor(daysSinceBirth / 7) + 1;
+                postpartumWeekEl.textContent = `Postpartum week ${postpartumWeek}`;
+            }
+        }
+
+    profilePictureButton?.addEventListener('click', () => profilePictureInput?.click());
+    profilePictureInput?.addEventListener('change', async () => {
+        const file = profilePictureInput.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+            alert('Please choose an image smaller than 5 MB.');
+            profilePictureInput.value = '';
+            return;
+        }
+
+        const cloudinaryConfig = getCloudinaryConfig();
+        if (!cloudinaryConfig.cloudName || !cloudinaryConfig.uploadPreset) {
+            alert('Cloudinary upload is not configured yet.');
+            profilePictureInput.value = '';
+            return;
+        }
+
+        profilePictureButton.disabled = true;
+        try {
+            const secureUrl = await uploadProfilePhoto(file);
+            if (profilePicture) profilePicture.src = getProfilePhotoUrl(secureUrl);
+            const { error: profilePictureError } = await updateProfilePicture(secureUrl);
+            if (profilePictureError) throw profilePictureError;
+        } catch (error) {
+            console.error(error);
+            if (profilePicture) profilePicture.src = defaultProfilePicture;
+            alert('We could not upload your profile picture. Please try again.');
+        } finally {
+            profilePictureButton.disabled = false;
+            profilePictureInput.value = '';
+        }
+    });
+
+  // Show user's display name in the greeting
+    const displayName = profile?.name || user.user_metadata?.display_name || user.email?.split('@')[0] || 'there';
+  const greetingEl = document.querySelector('h1.font-display-lg');
+  if (greetingEl) {
+    const hour = new Date().getHours();
+    const timeGreet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    greetingEl.textContent = `${timeGreet}, ${displayName}.`;
+  }
+
+    const metricLabels = { mood: 'Mood', sleep: 'Sleep', energy: 'Energy', support: 'Support' };
+    const renderCheckInMetrics = (checkIn, container) => {
+        container.replaceChildren();
+        Object.entries(metricLabels).forEach(([key, label]) => {
+            const metric = document.createElement('div');
+            metric.className = 'bg-surface-container-lowest rounded-lg p-stack-md';
+            metric.innerHTML = `<p class="font-label-md text-label-md text-outline">${label}</p><p class="font-headline-md text-headline-md text-deep-plum mt-unit">${checkIn[key]}/5</p>`;
+            container.append(metric);
+        });
+    };
+
+    const { data: todayCheckIn, error: todayError } = await getTodayCheckIn(user.id);
+    const todayStatus = document.getElementById('today-check-in-status');
+    const todayAction = document.getElementById('today-check-in-action');
+    const todaySummary = document.getElementById('today-check-in-summary');
+    if (!todayError && todayCheckIn) {
+        todayStatus.textContent = 'Checked in today';
+        todayAction.textContent = "View today's check-in";
+        todayAction.href = 'check-in.html?view=today';
+        renderCheckInMetrics(todayCheckIn, todaySummary);
+    }
+
+    const { data: recentCheckIns, error: recentError } = await getRecentCheckIns(user.id);
+    const recentContainer = document.getElementById('recent-check-ins');
+    const trendMessage = document.getElementById('recent-wellbeing-message');
+    const trendMessages = {
+        improving: 'Your recent wellbeing shows some positive changes.',
+        stable: 'Your wellbeing has been relatively stable recently.',
+        declining: 'Your recent wellbeing seems to have been more difficult lately.'
+    };
+    const updateTrendMessage = checkIns => {
+        trendMessage.textContent = trendMessages[getRecentTrend(checkIns || [])];
+    };
+    updateTrendMessage(recentCheckIns || []);
+    if (recentError) {
+        recentContainer.textContent = 'Unable to load recent check-ins right now.';
+    } else if (recentCheckIns?.length) {
+        recentContainer.replaceChildren();
+        recentCheckIns.forEach(checkIn => {
+            const row = document.createElement('div');
+            row.className = 'flex flex-wrap items-center justify-between gap-stack-sm border-b border-outline-variant/30 pb-stack-sm';
+            const date = new Date(checkIn.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            const metadata = decodeCheckInNotes(checkIn.notes);
+            const details = document.createElement('span');
+            details.className = 'font-body-md text-body-md text-on-surface-variant';
+            details.textContent = `${metadata.checkin_level || 'Check-in'} · Mood ${checkIn.mood}/5 · Sleep ${checkIn.sleep}/5${metadata.biggest_difficulty ? ` · ${metadata.biggest_difficulty}` : ''}${metadata.notes ? ` · ${metadata.notes}` : ''}`;
+            const dateLabel = document.createElement('span');
+            dateLabel.className = 'font-label-lg text-label-lg text-deep-plum';
+            dateLabel.textContent = date;
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.className = 'text-outline hover:text-[#ba1a1a] transition-colors p-1';
+            deleteButton.title = 'Delete this check-in';
+            deleteButton.setAttribute('aria-label', `Delete check-in from ${date}`);
+            deleteButton.innerHTML = '<span class="material-symbols-outlined text-base">delete</span>';
+            deleteButton.addEventListener('click', async () => {
+                if (!window.confirm('Delete this check-in?\n\nYour check-in and its responses will be permanently removed.')) return;
+                deleteButton.disabled = true;
+                const { error } = await deleteCheckIn(user.id, checkIn.id);
+                if (error) {
+                    deleteButton.disabled = false;
+                    window.alert('We could not delete this check-in. Please try again.');
+                    return;
+                }
+                row.remove();
+                const remainingCheckIns = (recentCheckIns || []).filter(item => item.id !== checkIn.id);
+                recentCheckIns.splice(0, recentCheckIns.length, ...remainingCheckIns);
+                updateTrendMessage(recentCheckIns);
+                if (todayCheckIn?.id === checkIn.id) {
+                    todayStatus.textContent = 'A small moment for yourself.';
+                    todayAction.textContent = 'Check in';
+                    todayAction.href = 'check-in.html';
+                    todaySummary.replaceChildren();
+                }
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-deep-plum text-white px-4 py-2 rounded-full text-sm shadow-lg z-50';
+                toast.textContent = 'Check-in deleted';
+                document.body.append(toast);
+                window.setTimeout(() => toast.remove(), 2500);
+            });
+            row.append(dateLabel, details, deleteButton);
+            recentContainer.append(row);
+        });
+    }
+
+  // Logout button
+  document.getElementById('btn-logout')?.addEventListener('click', async () => {
+    await signOut();
+  });
+})();
+</script>
+
+</body>
+</html>

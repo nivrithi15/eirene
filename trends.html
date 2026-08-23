@@ -1,0 +1,401 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Eirene - Your Trends</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fff8f8",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#330f1e",
+                        "surface-container": "#f5eced",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#ffd9e3",
+                        "inverse-surface": "#342f30",
+                        "tertiary-fixed": "#d9e7d0",
+                        "surface-dim": "#e0d8d9",
+                        "inverse-primary": "#f5b6c1",
+                        "on-secondary-fixed-variant": "#66394a",
+                        "on-surface-variant": "#514345",
+                        "surface-variant": "#e9e0e1",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#faf1f2",
+                        "on-secondary-container": "#7b4c5d",
+                        "surface-container-highest": "#e9e0e1",
+                        "on-primary-container": "#532933",
+                        "primary": "#82505b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#330f19",
+                        "on-primary-fixed-variant": "#673943",
+                        "surface-bright": "#fff8f8",
+                        "on-tertiary-fixed-variant": "#3e4a39",
+                        "secondary-fixed-dim": "#f3b6c9",
+                        "outline-variant": "#d5c2c4",
+                        "on-background": "#1e1b1c",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#2d3929",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f8eff0",
+                        "primary-fixed-dim": "#f5b6c1",
+                        "primary-fixed": "#ffd9df",
+                        "on-surface": "#1e1b1c",
+                        "tertiary": "#566250",
+                        "tertiary-fixed-dim": "#bdcbb5",
+                        "outline": "#837375",
+                        "background": "#fff8f8",
+                        "surface-container-high": "#efe6e7",
+                        "surface-tint": "#82505b",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#95a28e",
+                        "primary-container": "#c98f9a",
+                        "secondary": "#815061",
+                        "secondary-container": "#ffc1d5",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#141e10"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "48px",
+                        "container-margin": "24px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pattern-overlay {
+            background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-8gTFY7oXRXrj9z9CJ6cb_tEKTxBYXwaiQ4h-CVGK4xpB9obp5Omi2wn7dKyPBUjDCYe4SbC7MY4vpmYJDqkvhVx_X-g582LgkoxjwLKcxT1dz8IjlOGNWUMvSJ3xp5OY5OQX9R074lWLayzzttiRAaV0kZyaScrxdyQFGXWTT7BGLamwXk1KyHL5D1GEVLe7vkq_4BKqBrSrtOZrk5T86X3AV80b173AnSmebGUrq5bxa0rqH7u_QyqT9KGdt3Lh7nk');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .smooth-shadow {
+            box-shadow: 0 10px 30px rgba(130, 80, 91, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(245, 236, 237, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-[#fdf1f3] text-[#292526] font-body-md antialiased relative min-h-screen">
+<!-- Pattern Overlay -->
+<div class="fixed inset-0 pattern-overlay z-0" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDXyD5BKO1j81hTbaUQIiJoognYLg8zpwGP1JgBMA2cbMneMZKt-mwRgti_bqOcBpA-IxXvgjRglQXpRmYken0ZH-qXM-MIDG5pKZBLPBw32PdK2HpBUbYM5BsRLN7r-S9ajmL-by6Rz3rLPkyCVSqqNKlx1DEGypaiGyvo33rJ4WPloDIAcRPYrNEmnMpC2nXIZ1L8zDlD2J-jnKTIK5hdDB8OPq35O_WlXRH_0PrA_AWCvLHJgk06S6n_mlMZu6yU3jk&quot;); background-size: cover; background-position: center center; opacity: 0.08; pointer-events: none;"></div>
+<!-- TopAppBar (Mobile/Hidden on md) -->
+
+<div class="flex h-screen overflow-hidden md:pt-0">
+<!-- SideNavBar (Desktop) -->
+
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto relative z-10 scroll-smooth">
+<div class="max-w-5xl mx-auto px-container-margin py-section-gap pb-32 md:pb-section-gap space-y-section-gap"><a href="dashboard.html" class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-label-lg mb-8 group">
+    <span class="material-symbols-outlined text-[20px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+    Back to dashboard
+</a>
+<!-- Hero Section -->
+<section class="text-center md:text-left">
+<h1 class="font-display-lg text-display-lg text-[#542A3A] mb-stack-md">Your Trends</h1>
+<p class="font-body-lg text-body-lg max-w-2xl text-[#292526]">
+                        Small patterns can tell a bigger story. Eirene helps you understand your wellbeing over time.
+                    </p>
+</section>
+<!-- Patterns -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-[#F1E8E1] rounded-2xl p-8 smooth-shadow relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-[#542A3A]">Your wellbeing over time</h2>
+<p class="text-sm text-on-surface-variant mt-1">A view of your checked-in metrics.</p>
+</div>
+<select id="trend-range" aria-label="Trend date range" class="bg-surface border border-outline-variant text-on-surface text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5">
+<option value="7">Last 7 days</option>
+<option value="30">Last 30 days</option>
+<option value="all">All time</option>
+</select>
+</div>
+<div id="metric-selector" class="flex gap-2 overflow-x-auto pb-2 mb-5" role="group" aria-label="Metric selector">
+<button type="button" data-metric="all" aria-pressed="true" class="metric-button shrink-0 rounded-lg bg-[#542A3A] px-3 py-2 text-sm text-white">All</button>
+<button type="button" data-metric="mood" aria-pressed="false" class="metric-button shrink-0 rounded-lg border border-outline-variant px-3 py-2 text-sm text-on-surface-variant">Mood</button>
+<button type="button" data-metric="sleep" aria-pressed="false" class="metric-button shrink-0 rounded-lg border border-outline-variant px-3 py-2 text-sm text-on-surface-variant">Sleep</button>
+<button type="button" data-metric="energy" aria-pressed="false" class="metric-button shrink-0 rounded-lg border border-outline-variant px-3 py-2 text-sm text-on-surface-variant">Energy</button>
+<button type="button" data-metric="irritability" aria-pressed="false" class="metric-button shrink-0 rounded-lg border border-outline-variant px-3 py-2 text-sm text-on-surface-variant">Irritability</button>
+<button type="button" data-metric="support" aria-pressed="false" class="metric-button shrink-0 rounded-lg border border-outline-variant px-3 py-2 text-sm text-on-surface-variant">Support</button>
+</div>
+<!-- Pseudo Chart Area -->
+<div class="h-64 border-b border-l border-outline-variant/30 flex items-end relative pb-4 px-2 gap-4">
+<div class="absolute left-0 inset-y-0 flex flex-col justify-between -translate-x-full pr-2 text-xs text-on-surface-variant"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+<!-- Abstracting lines with SVG or styled divs for 'clean line chart' feel -->
+<svg id="trend-chart" class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100" aria-label="Wellbeing metrics chart" role="img">
+</svg>
+<!-- X Axis Labels -->
+<div id="trend-labels" class="absolute bottom-0 w-full flex justify-between text-xs text-on-surface-variant px-4 translate-y-full pt-2">
+</div>
+<p id="trend-status" class="absolute inset-0 flex items-center justify-center text-sm text-on-surface-variant">Looking at your recent check-ins...</p>
+</div>
+<div class="flex flex-wrap gap-4 mt-8 pt-4 border-t border-outline-variant/20 justify-center text-sm">
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-[#C98F9A]"></span> Mood</span>
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-[#A8B5A0]"></span> Sleep</span>
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-secondary-fixed"></span> Energy</span>
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-[#82505B]"></span> Irritability</span>
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-[#7A8F72]"></span> Support</span>
+</div>
+</div>
+<!-- Eirene Noticed Card -->
+<div class="glass-card rounded-2xl p-8 flex flex-col justify-between smooth-shadow border-t-4 border-t-[#C98F9A]">
+<div>
+<div class="flex items-center gap-2 text-primary mb-4">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-lg uppercase tracking-wider text-xs">Eirene Noticed</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-[#542A3A] mb-4">Wellbeing pattern</h3>
+<p id="noticed-message" class="text-on-surface-variant leading-relaxed">
+                                We’ll learn more about your wellbeing as you continue checking in.
+                            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30">
+<p class="text-xs text-on-surface-variant opacity-70 italic">
+                                This is a pattern from your check-ins, not a diagnosis.
+                            </p>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Support and research insights">
+<div class="bg-[#F1E8E1] rounded-2xl p-8 smooth-shadow">
+<div class="flex items-center gap-2 text-primary mb-4">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-lg uppercase tracking-wider text-xs">Support need</span>
+</div>
+<h2 id="support-need" class="font-headline-md text-headline-md text-[#542A3A] mb-3">Continue checking in</h2>
+<p id="support-message" class="text-on-surface-variant leading-relaxed">Continue checking in to unlock personalized wellbeing insights.</p>
+<p class="text-xs text-on-surface-variant opacity-70 italic mt-6 pt-4 border-t border-outline-variant/30">This is a wellbeing signal, not a medical diagnosis.</p>
+</div>
+<div class="glass-card rounded-2xl p-8 smooth-shadow">
+<div class="flex items-center gap-2 text-primary mb-4">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-lg uppercase tracking-wider text-xs">Research insights</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-[#542A3A] mb-3">Bangladesh postpartum dataset</h2>
+<div id="research-statistics" class="grid grid-cols-3 gap-3 text-center mb-5"></div>
+<div id="research-patterns" class="space-y-3 text-sm text-on-surface-variant"></div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 backdrop-blur-lg bg-surface/90 shadow-[0_-4px_20px_rgba(130,80,91,0.08)]">
+<div class="flex justify-around items-center px-4 pb-safe pt-2 min-h-[64px]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-150" href="dashboard.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-150" href="check-in.html">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md mt-1">Check-ins</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-150" href="eirenejournal/index.html">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-md text-label-md mt-1">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 active:scale-90 duration-150" href="trends.html">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md mt-1 font-bold">Trends</span>
+</a>
+</div>
+</nav>
+
+<script type="module">
+import { getLatestRiskAssessment, getTrendCheckIns, requireDashboard } from './js/supabase-client.js';
+
+const researchStatistics = Object.freeze({ casesAnalyzed: 800, highEPDSPercentage: 43.8, cSectionPercentage: 70 });
+const researchPatterns = Object.freeze([
+    ['Support', 'High support: mean EPDS 9.92; low support: 14.19', 'Observed association'],
+    ['Rest when baby sleeps', 'Yes: mean EPDS 11.43; no: 15.45', 'Observed association'],
+    ['Partner relationship', 'Friendly: mean EPDS 9.08; neutral: 14.58', 'Observed association']
+]);
+const colors = { mood: '#C98F9A', sleep: '#A8B5A0', energy: '#F3B6C9', irritability: '#82505B', support: '#7A8F72' };
+const metricLabels = { mood: 'Mood', sleep: 'Sleep', energy: 'Energy', irritability: 'Irritability', support: 'Support' };
+let selectedMetric = 'all';
+
+const $ = (id) => document.getElementById(id);
+const numeric = (value) => {
+    const number = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
+    return Number.isFinite(number) && number >= 1 && number <= 5 ? number : null;
+};
+const validDate = (value) => {
+    const date = new Date(value);
+    return value && !Number.isNaN(date.getTime()) ? date : null;
+};
+const dateLabel = (value) => new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(validDate(value));
+
+function renderChart(rows) {
+    const chart = $('trend-chart');
+    const labels = $('trend-labels');
+    const status = $('trend-status');
+    chart.replaceChildren();
+    labels.replaceChildren();
+    status.textContent = rows.length ? '' : 'Your trends will appear as you check in with Eirene.';
+    status.classList.toggle('hidden', Boolean(rows.length));
+    if (!rows.length) return;
+    const metrics = selectedMetric === 'all' ? Object.keys(colors) : [selectedMetric];
+    console.log('Trends chart selected metric:', selectedMetric);
+    console.log('Trends chartData:', rows);
+    metrics.forEach((metric) => {
+        const points = rows.map((row, index) => {
+            const value = numeric(row[metric]);
+            if (value === null) return { x: rows.length === 1 ? 50 : (index / (rows.length - 1)) * 100, y: null, value: null };
+            const x = rows.length === 1 ? 50 : (index / (rows.length - 1)) * 100;
+            return { x, y: 100 - (value / 5) * 80, value };
+        });
+        points.reduce((segments, point) => {
+            if (point.y === null) segments.push([]);
+            else segments[segments.length - 1].push(point);
+            return segments;
+        }, [[]]).filter(segment => segment.length).forEach((segment) => {
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', segment.map((point, index) => `${index === 0 ? 'M' : 'L'}${point.x},${point.y}`).join(' '));
+            path.setAttribute('fill', 'none'); path.setAttribute('stroke', colors[metric]); path.setAttribute('stroke-width', '2');
+            path.setAttribute('vector-effect', 'non-scaling-stroke');
+            chart.append(path);
+        });
+        points.forEach((point) => {
+            if (point.y === null) return;
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', point.x); circle.setAttribute('cy', point.y); circle.setAttribute('r', '1.5');
+            circle.setAttribute('fill', colors[metric]); circle.setAttribute('vector-effect', 'non-scaling-stroke');
+            circle.setAttribute('aria-label', `${metricLabels[metric]}: ${point.value}`);
+            chart.append(circle);
+        });
+    });
+    const labelIndexes = [...new Set([0, Math.floor(rows.length / 2), rows.length - 1])];
+    labelIndexes.forEach((index) => {
+        const label = document.createElement('span'); label.textContent = dateLabel(rows[index].rawDate); labels.append(label);
+    });
+}
+
+function renderNotice(rows) {
+    if (rows.length < 2) { $('noticed-message').textContent = "We'll learn more about your wellbeing as you continue checking in."; return; }
+    const first = rows.slice(0, Math.ceil(rows.length / 2));
+    const last = rows.slice(Math.ceil(rows.length / 2));
+    const average = (items, key) => {
+        const values = items.map(row => numeric(row[key])).filter(value => value !== null);
+        return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+    };
+    const observations = [];
+    if (average(last, 'sleep') !== null && average(first, 'sleep') !== null && average(last, 'sleep') < average(first, 'sleep')) observations.push('Your sleep has been lower across your recent check-ins.');
+    if (average(last, 'support') !== null && average(first, 'support') !== null && average(last, 'support') < average(first, 'support')) observations.push('Your perceived support has been lower across your recent check-ins.');
+    if (average(last, 'irritability') !== null && average(first, 'irritability') !== null && average(last, 'irritability') > average(first, 'irritability')) observations.push('Your irritability has been higher in your recent check-ins.');
+    $('noticed-message').textContent = observations[0] || "We'll learn more about your wellbeing as you continue checking in.";
+}
+
+function renderResearch() {
+    $('research-statistics').innerHTML = [['Cases', researchStatistics.casesAnalyzed], ['High EPDS', `${researchStatistics.highEPDSPercentage}%`], ['C-section', `${researchStatistics.cSectionPercentage}%`]].map(([label, value]) => `<div><strong class="block text-xl text-[#542A3A]">${value}</strong><span class="text-xs">${label}</span></div>`).join('');
+    $('research-patterns').innerHTML = researchPatterns.map(([label, value, type]) => `<p><strong class="text-[#542A3A]">${label}:</strong> ${value} <span class="block text-xs opacity-70">${type}; not causation.</span></p>`).join('');
+}
+
+function renderAssessment(result) {
+    const assessment = result?.data;
+    if (!assessment) return;
+    const label = String(assessment.support_need || '').toLowerCase();
+    if (!['low', 'moderate', 'elevated'].includes(label)) return;
+    $('support-need').textContent = `${label[0].toUpperCase()}${label.slice(1)} support need`;
+    $('support-message').textContent = assessment.pattern_insight || 'Based on recent wellbeing patterns.';
+}
+
+(async () => {
+    const auth = await requireDashboard();
+    if (!auth) return;
+    renderResearch();
+    try {
+        const [checkInsResult, assessmentResult] = await Promise.all([getTrendCheckIns(auth.user.id), getLatestRiskAssessment(auth.user.id)]);
+        if (checkInsResult.error) throw checkInsResult.error;
+        console.log('Raw Supabase check-ins:', checkInsResult.data || []);
+        const allRows = (checkInsResult.data || [])
+            .filter(row => validDate(row.created_at))
+            .sort((left, right) => new Date(left.created_at) - new Date(right.created_at))
+            .map(row => ({
+                date: dateLabel(row.created_at),
+                rawDate: row.created_at,
+                mood: numeric(row.mood),
+                sleep: numeric(row.sleep),
+                energy: numeric(row.energy),
+                irritability: numeric(row.irritability),
+                support: numeric(row.support)
+            }));
+        const range = $('trend-range');
+        const update = () => {
+            const days = range.value === 'all' ? null : Number(range.value);
+            const cutoff = days ? Date.now() - days * 86400000 : 0;
+            const rows = allRows.filter(row => new Date(row.rawDate).getTime() >= cutoff);
+            renderChart(rows); renderNotice(rows);
+        };
+        $('metric-selector').addEventListener('click', (event) => {
+            const button = event.target.closest('[data-metric]');
+            if (!button) return;
+            selectedMetric = button.dataset.metric;
+            document.querySelectorAll('[data-metric]').forEach(option => {
+                const active = option === button;
+                option.setAttribute('aria-pressed', String(active));
+                option.classList.toggle('bg-[#542A3A]', active);
+                option.classList.toggle('text-white', active);
+                option.classList.toggle('border', !active);
+                option.classList.toggle('border-outline-variant', !active);
+                option.classList.toggle('text-on-surface-variant', !active);
+            });
+            update();
+        });
+        range.addEventListener('change', update); update(); renderAssessment(assessmentResult);
+    } catch (error) {
+        console.error('Unable to load Trends data:', error);
+        $('trend-status').textContent = "We couldn't load your trends right now. Please try again.";
+        $('trend-status').classList.remove('hidden');
+        $('noticed-message').textContent = "We couldn't load your trends right now. Please try again.";
+    }
+})();
+</script>
+
+
+</body>
+</html>

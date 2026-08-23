@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Eirene - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e0d8d9",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#66394a",
+                    "surface-container-highest": "#e9e0e1",
+                    "error": "#ba1a1a",
+                    "primary": "#82505b",
+                    "inverse-on-surface": "#f8eff0",
+                    "background": "#fff8f8",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#95a28e",
+                    "on-primary-fixed": "#330f19",
+                    "on-secondary-fixed": "#330f1e",
+                    "on-error": "#ffffff",
+                    "secondary": "#815061",
+                    "on-background": "#1e1b1c",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#ffc1d5",
+                    "on-tertiary-fixed": "#141e10",
+                    "on-tertiary-container": "#2d3929",
+                    "secondary-fixed-dim": "#f3b6c9",
+                    "tertiary-fixed-dim": "#bdcbb5",
+                    "on-tertiary-fixed-variant": "#3e4a39",
+                    "surface-tint": "#82505b",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#673943",
+                    "primary-container": "#c98f9a",
+                    "inverse-primary": "#f5b6c1",
+                    "surface-bright": "#fff8f8",
+                    "on-primary-container": "#532933",
+                    "on-error-container": "#93000a",
+                    "surface": "#fff8f8",
+                    "on-surface": "#1e1b1c",
+                    "primary-fixed": "#ffd9df",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#514345",
+                    "primary-fixed-dim": "#f5b6c1",
+                    "tertiary-fixed": "#d9e7d0",
+                    "surface-container": "#f5eced",
+                    "outline-variant": "#d5c2c4",
+                    "on-secondary-container": "#7b4c5d",
+                    "surface-container-high": "#efe6e7",
+                    "inverse-surface": "#342f30",
+                    "surface-container-low": "#faf1f2",
+                    "secondary-fixed": "#ffd9e3",
+                    "surface-variant": "#e9e0e1",
+                    "outline": "#837375",
+                    "tertiary": "#566250"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "24px",
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "section-gap": "48px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Playfair Display"
+                    ],
+                    "headline-lg-mobile": [
+                            "Playfair Display"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Playfair Display"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "label-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Playfair Display"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-lg": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Ambient Background Elements -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] rounded-full bg-secondary-container/20 blur-[100px]"></div>
+<div class="absolute bottom-[10%] -right-[10%] w-[50%] h-[50%] rounded-full bg-surface-container-high/40 blur-[80px]"></div>
+</div>
+<!-- Main Content Container -->
+<main class="w-full max-w-md px-container-margin z-10 flex flex-col items-center text-center">
+<!-- Progress Indicator -->
+<div class="w-full flex items-center justify-center gap-unit mb-section-gap">
+<div class="h-1.5 w-12 rounded-full bg-tertiary-fixed-dim/40 transition-all duration-500"></div>
+<div class="h-1.5 w-12 rounded-full bg-tertiary-fixed-dim/40 transition-all duration-500"></div>
+<div class="h-1.5 w-12 rounded-full bg-tertiary-fixed-dim/40 transition-all duration-500"></div>
+<div class="h-2 w-16 rounded-full bg-tertiary transition-all duration-500 shadow-[0_0_10px_rgba(86,98,80,0.3)]"></div>
+</div>
+<!-- Visual/Icon -->
+<div class="mb-stack-lg relative">
+<div class="w-32 h-32 rounded-full bg-inverse-on-surface flex items-center justify-center relative shadow-sm border border-outline-variant/30">
+<span class="material-symbols-outlined filled text-[48px] text-primary">
+                    shield_person
+                </span>
+<!-- Decorative rings -->
+<div class="absolute inset-0 rounded-full border border-primary/10 scale-[1.15]"></div>
+<div class="absolute inset-0 rounded-full border border-primary/5 scale-[1.3]"></div>
+</div>
+</div>
+<!-- Typography -->
+<div class="space-y-stack-md mb-section-gap w-full">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary-container">
+                You're in control.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px] mx-auto leading-relaxed">
+                Eirene uses your check-ins and personal context to make your experience more relevant to you. You can change or remove your information anytime.
+            </p>
+</div>
+<!-- Actions -->
+<div class="w-full space-y-stack-sm flex flex-col items-center">
+<button class="w-full bg-primary text-on-primary py-4 px-6 rounded-xl font-label-lg text-label-lg tracking-wide hover:bg-surface-tint hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 flex items-center justify-center gap-2 group">
+                Enter Eirene
+                <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">
+                    arrow_forward
+                </span>
+</button>
+<p class="font-label-md text-label-md text-outline mt-unit">
+                Your space remains yours.
+            </p>
+</div>
+</main>
+
+<script type="module">
+import { requireAuth, markOnboardingComplete } from '../js/supabase-client.js';
+
+(async () => {
+  const result = await requireAuth();
+  if (!result) return;
+
+  const { user } = result;
+
+  // Wire the "Enter Eirene" button
+  const enterBtn = document.querySelector('button');
+  if (enterBtn) {
+    enterBtn.addEventListener('click', async () => {
+      enterBtn.textContent = 'Setting up your space…';
+      enterBtn.style.opacity = '0.7';
+      enterBtn.style.pointerEvents = 'none';
+      await markOnboardingComplete(user.id);
+      // Clean up session storage
+      sessionStorage.removeItem('eirene_display_name');
+      sessionStorage.removeItem('eirene_baby_dob');
+      sessionStorage.removeItem('eirene_language');
+      window.location.replace('../dashboard.html');
+    });
+  }
+})();
+</script>
+</body>
+</html>

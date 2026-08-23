@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eirene - Daily Check-in</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#82505b',
+            'primary-container': '#c98f9a',
+            'secondary-container': '#ffc1d5',
+            'surface-container': '#f5eced',
+            'surface-container-low': '#faf1f2',
+            'surface-container-lowest': '#ffffff',
+            'on-surface': '#1e1b1c',
+            'on-surface-variant': '#514345',
+            outline: '#837375',
+            'outline-variant': '#d5c2c4',
+            tertiary: '#566250'
+          },
+          fontFamily: {
+            headline: ['Playfair Display'],
+            body: ['Inter']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#fff8f8] text-on-surface min-h-screen flex flex-col items-center">
+  <header class="w-full max-w-2xl px-6 py-8 flex justify-center">
+    <a href="dashboard.html" class="font-headline text-2xl text-primary tracking-wide">Eirene</a>
+  </header>
+
+  <main class="w-full max-w-2xl px-6 pb-10 flex-1 flex flex-col justify-center">
+    <section id="check-in-panel" class="bg-surface-container rounded-2xl p-6 sm:p-10 shadow-sm border border-outline-variant/30">
+      <div class="flex items-center justify-between mb-8">
+        <span class="font-body text-sm text-on-surface-variant">A moment for you</span>
+        <span id="progress-label" class="font-body text-sm font-semibold text-primary">1 of 3</span>
+      </div>
+      <div class="w-full h-1 bg-[#e9e0e1] rounded-full overflow-hidden mb-10">
+        <div id="progress-bar" class="h-full bg-tertiary rounded-full transition-all duration-300" style="width: 16.67%"></div>
+      </div>
+
+      <div id="question-view">
+        <p class="font-body text-sm uppercase tracking-widest text-outline mb-3">Daily wellbeing</p>
+        <h1 id="question-title" class="font-headline text-3xl sm:text-4xl text-primary mb-4"></h1>
+        <p id="question-note" class="font-body text-base leading-7 text-on-surface-variant mb-8"></p>
+        <div id="choice-list" class="grid gap-3" role="radiogroup"></div>
+        <div id="notes-field" class="hidden">
+          <label for="notes" class="sr-only">Reflection</label>
+          <textarea id="notes" rows="5" maxlength="2000" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest px-4 py-3 text-base focus:border-primary focus:ring-primary" placeholder="You can write anything that's on your mind..."></textarea>
+        </div>
+      </div>
+
+      <p id="error-message" class="hidden mt-5 text-sm text-[#ba1a1a]" role="alert"></p>
+      <div class="flex items-center justify-between gap-4 mt-10">
+        <button id="back-button" type="button" class="px-5 py-3 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container-lowest transition-colors">Back</button>
+        <button id="continue-button" type="button" disabled class="px-7 py-3 rounded-full bg-primary text-white text-sm font-semibold disabled:opacity-40 hover:opacity-90 transition-opacity">Continue</button>
+      </div>
+    </section>
+
+    <section id="confirmation-panel" class="hidden bg-surface-container rounded-2xl p-8 sm:p-12 shadow-sm border border-outline-variant/30 text-center">
+      <span class="material-symbols-outlined text-5xl text-tertiary mb-5">spa</span>
+      <p class="font-body text-sm uppercase tracking-widest text-outline mb-3">Daily wellbeing</p>
+      <h1 class="font-headline text-4xl text-primary mb-5">Thank you for checking in.</h1>
+      <p id="confirmation-message" class="font-body text-lg leading-8 text-on-surface-variant max-w-md mx-auto mb-8"></p>
+      <a href="dashboard.html" class="inline-flex px-7 py-3 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 transition-opacity">Return to dashboard</a>
+    </section>
+
+    <section id="safety-panel" class="hidden bg-surface-container rounded-2xl p-8 sm:p-12 shadow-sm border border-outline-variant/30 text-center" role="alert">
+      <span class="material-symbols-outlined text-5xl text-tertiary mb-5">volunteer_activism</span>
+      <h1 class="font-headline text-3xl text-primary mb-5">You deserve support right now.</h1>
+      <p class="font-body text-lg leading-8 text-on-surface-variant max-w-md mx-auto mb-5">Please contact someone you trust and a qualified healthcare or emergency professional. You do not have to face this moment alone.</p>
+      <p class="font-body text-sm text-on-surface-variant max-w-md mx-auto mb-8">If you may be in immediate danger, contact your local emergency service now.</p>
+      <a href="dashboard.html" class="inline-flex px-7 py-3 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 transition-opacity">Return to dashboard</a>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createCheckIn, getRecentCheckIns, getTodayCheckIn, requireDashboard } from './js/supabase-client.js';
+    import { decodeCheckInNotes, encodeCheckInNotes, getCheckinLevel, getRecentTrend, questionsForLevel } from './js/checkin.js';
+
+    (async () => {
+      const result = await requireDashboard();
+      if (!result) return;
+      const { user } = result;
+      const values = {};
+      const recentResult = await getRecentCheckIns(user.id, 7);
+      const level = getCheckinLevel({ recentCheckIns: recentResult.data || [] });
+      const steps = questionsForLevel(level);
+      const numberedSteps = steps.filter(step => step.key !== 'notes');
+      let currentStep = 0;
+      let saving = false;
+
+      const questionTitle = document.getElementById('question-title');
+      const questionNote = document.getElementById('question-note');
+      const choiceList = document.getElementById('choice-list');
+      const notesField = document.getElementById('notes-field');
+      const notesInput = document.getElementById('notes');
+      const progressLabel = document.getElementById('progress-label');
+      const progressBar = document.getElementById('progress-bar');
+      const backButton = document.getElementById('back-button');
+      const continueButton = document.getElementById('continue-button');
+      const errorMessage = document.getElementById('error-message');
+      const checkInPanel = document.getElementById('check-in-panel');
+      const confirmationPanel = document.getElementById('confirmation-panel');
+      const confirmationMessage = document.getElementById('confirmation-message');
+      const safetyPanel = document.getElementById('safety-panel');
+
+      function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.classList.remove('hidden');
+      }
+
+      function renderStep() {
+        const step = steps[currentStep];
+        const isNotesStep = step.key === 'notes';
+        questionTitle.textContent = step.title;
+        questionNote.textContent = step.note || '';
+        questionNote.classList.toggle('hidden', !step.note);
+        choiceList.replaceChildren();
+        choiceList.classList.toggle('hidden', isNotesStep);
+        notesField.classList.toggle('hidden', !isNotesStep);
+        if (isNotesStep) notesInput.value = values.notes || '';
+        const progressStep = isNotesStep ? numberedSteps.length : currentStep + 1;
+        progressLabel.textContent = `${progressStep} of ${numberedSteps.length}`;
+        progressBar.style.width = `${(progressStep / numberedSteps.length) * 100}%`;
+        backButton.disabled = currentStep === 0 || saving;
+        backButton.classList.toggle('opacity-40', currentStep === 0);
+        continueButton.textContent = currentStep === steps.length - 1 ? 'Save check-in' : 'Continue';
+        continueButton.disabled = !isNotesStep && !values[step.key];
+        errorMessage.classList.add('hidden');
+
+        if (!isNotesStep) {
+          step.labels.forEach((label, index) => {
+            const value = index + 1;
+            const option = document.createElement('button');
+            option.type = 'button';
+            option.className = 'w-full flex items-center gap-4 rounded-xl border border-outline-variant/60 bg-surface-container-lowest px-4 py-4 text-left hover:border-primary hover:bg-[#fff8f8] transition-colors';
+            option.setAttribute('role', 'radio');
+            option.setAttribute('aria-checked', String(values[step.key]?.label === label));
+            if (values[step.key]?.label === label) option.classList.add('border-primary', 'bg-[#fff8f8]');
+            const icon = step.safety ? 'shield' : 'radio_button_unchecked';
+            option.innerHTML = `<span class="material-symbols-outlined text-primary">${icon}</span><span class="font-body text-base">${value}. ${label}</span>`;
+            option.addEventListener('click', () => {
+              values[step.key] = { label, score: step.scores?.[index] };
+              if (step.safety && label === 'Yes') {
+                checkInPanel.classList.add('hidden');
+                safetyPanel.classList.remove('hidden');
+                return;
+              }
+              renderStep();
+            });
+            choiceList.append(option);
+          });
+        }
+      }
+
+      function showConfirmation(checkIn) {
+        const storedMetadata = decodeCheckInNotes(checkIn.notes);
+        const metadata = {
+          ...storedMetadata,
+          ...Object.fromEntries(['mood_response', 'sleep_response', 'overwhelm_response', 'support_response'].map(key => [key, checkIn[key] || storedMetadata[key]]))
+        };
+        const lowCount = ['mood', 'sleep', 'energy', 'irritability', 'support'].filter(key => checkIn[key] <= 2).length;
+        let message = "It's good to see a little steadiness today. Hold onto whatever helped.";
+        if (lowCount >= 3) message = "Today seems like a heavier day. You don't have to figure everything out at once.";
+        else if (checkIn.sleep <= 2) message = 'Looks like rest has been difficult lately. Be gentle with yourself today.';
+        else if (checkIn.support <= 2) message = "You deserve support too. You don't have to carry everything alone.";
+        const selectedAnswers = [
+          metadata.mood_response && `Mood: ${metadata.mood_response}`,
+          metadata.sleep_response && `Sleep: ${metadata.sleep_response}`,
+          metadata.overwhelm_response && `Overwhelm: ${metadata.overwhelm_response}`,
+          metadata.support_response && `Support: ${metadata.support_response}`,
+          metadata.biggest_difficulty && `Hardest part: ${metadata.biggest_difficulty}`,
+          metadata.safety_response && `Safety: ${metadata.safety_response}`
+        ].filter(Boolean).join(' · ');
+        if (selectedAnswers) message = `${selectedAnswers}. ${message}`;
+        confirmationMessage.textContent = message;
+        checkInPanel.classList.add('hidden');
+        confirmationPanel.classList.remove('hidden');
+        window.setTimeout(() => window.location.replace('dashboard.html'), 2500);
+      }
+
+      backButton.addEventListener('click', () => {
+        if (currentStep > 0 && !saving) {
+          currentStep -= 1;
+          renderStep();
+        }
+      });
+
+      continueButton.addEventListener('click', async () => {
+        if (saving) return;
+        const step = steps[currentStep];
+        if (step.key === 'notes') {
+          values.notes = notesInput.value.trim();
+          saving = true;
+          continueButton.disabled = true;
+          backButton.disabled = true;
+          errorMessage.classList.add('hidden');
+          try {
+            const existing = await getTodayCheckIn(user.id);
+            if (existing.error) throw existing.error;
+            if (existing.data) {
+              showConfirmation(existing.data);
+              return;
+            }
+            const finalCheckin = Object.freeze({
+              mood: values.mood?.score || 3,
+              energy: 3,
+              sleep: values.sleep?.score || 3,
+              irritability: values.overwhelm?.score || 3,
+              support: values.support?.score || 3,
+              notes: values.notes,
+              checkin_level: level,
+              trend: getRecentTrend(recentResult.data || []),
+              mood_response: values.mood?.label || null,
+              sleep_response: values.sleep?.label || null,
+              overwhelm_response: values.overwhelm?.label || null,
+              support_response: values.support?.label || null,
+              biggest_difficulty: values.biggest_difficulty?.label || null,
+              safety_response: values.safety_response?.label || null
+            });
+            const { data, error } = await createCheckIn({
+              mood: finalCheckin.mood,
+              energy: finalCheckin.energy,
+              sleep: finalCheckin.sleep,
+              irritability: finalCheckin.irritability,
+              support: finalCheckin.support,
+              notes: encodeCheckInNotes(finalCheckin.notes, finalCheckin)
+            });
+            if (error) throw error;
+            showConfirmation(finalCheckin);
+          } catch (error) {
+            console.error('Unable to save check-in:', error);
+            saving = false;
+            continueButton.disabled = false;
+            backButton.disabled = false;
+            const detail = error?.message ? ` (${error.message})` : '';
+            showError(`We could not save your check-in. Please try again.${detail}`);
+          }
+          return;
+        }
+        currentStep += 1;
+        renderStep();
+      });
+
+      const existing = new URLSearchParams(window.location.search).get('view') === 'today' ? await getTodayCheckIn(user.id) : null;
+      if (existing?.data) showConfirmation(existing.data);
+      else renderStep();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eirene - Profile Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#82505b',
+            'surface-container': '#f5eced',
+            'surface-container-lowest': '#ffffff',
+            'on-surface': '#1e1b1c',
+            'on-surface-variant': '#514345',
+            outline: '#837375',
+            'outline-variant': '#d5c2c4'
+          },
+          fontFamily: { headline: ['Playfair Display'], body: ['Inter'] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#fff8f8] text-on-surface min-h-screen">
+  <header class="w-full max-w-2xl mx-auto px-6 py-8 flex items-center justify-between">
+    <a href="dashboard.html" class="font-headline text-2xl text-primary tracking-wide">Eirene</a>
+    <a href="dashboard.html" aria-label="Close profile settings" title="Close" class="text-on-surface-variant hover:text-primary">
+      <span class="material-symbols-outlined">close</span>
+    </a>
+  </header>
+  <main class="w-full max-w-2xl mx-auto px-6 pb-12">
+    <section class="bg-surface-container rounded-2xl p-6 sm:p-10 shadow-sm border border-outline-variant/30">
+      <p class="font-body text-sm uppercase tracking-widest text-outline mb-3">Your space</p>
+      <h1 class="font-headline text-4xl text-primary mb-8">Profile settings</h1>
+      <div class="flex items-center gap-5 mb-10">
+        <img id="profile-picture" class="w-24 h-24 rounded-full object-cover border border-outline-variant" alt="Profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA851yCgb55Rrl0rf9UUsP1e0wW14PyPSvzBWgHWstDoi_qVIGqAeHqtvnZP5cyAtOv_x91qtfzIUzCRcu2TwEP2YJiX-CdaDOmdd_sy4skOP_NoVq5LMHiKJp_eTKz3J1VQDnIHqdWTac1-PywzkZC0fnU8TGZIGeKVjmDLke-6ud454AdIO0yVk1FdtRiC1_4M5G-tVaUkxNISCOVwXTzFeLaHB0G336v2p9ZWho3pklztOEyKsu4HA">
+        <div>
+          <label for="profile-picture-input" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-primary text-white text-sm font-semibold cursor-pointer hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-base">photo_camera</span> Change picture
+          </label>
+          <input id="profile-picture-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
+          <p id="picture-status" class="font-body text-sm text-on-surface-variant mt-2"></p>
+        </div>
+      </div>
+      <form id="profile-form" class="space-y-6">
+        <div>
+          <label for="name" class="block font-body text-sm font-semibold text-on-surface-variant mb-2">Name</label>
+          <input id="name" type="text" required maxlength="100" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest px-4 py-3 text-base focus:border-primary focus:ring-primary" placeholder="Your name">
+        </div>
+        <div>
+          <label for="baby-birth-date" class="block font-body text-sm font-semibold text-on-surface-variant mb-2">Baby's birth date</label>
+          <input id="baby-birth-date" type="date" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest px-4 py-3 text-base focus:border-primary focus:ring-primary">
+        </div>
+        <div>
+          <label for="preferred-language" class="block font-body text-sm font-semibold text-on-surface-variant mb-2">Preferred language</label>
+          <select id="preferred-language" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest px-4 py-3 text-base focus:border-primary focus:ring-primary">
+            <option value="english">English</option>
+            <option value="spanish">Spanish</option>
+            <option value="french">French</option>
+          </select>
+        </div>
+        <p id="form-message" class="hidden text-sm" role="status"></p>
+        <button id="save-profile" type="submit" class="w-full sm:w-auto px-7 py-3 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 transition-opacity">Save changes</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module">
+    import { getProfile, requireDashboard, updateProfilePicture, upsertProfile } from './js/supabase-client.js';
+    import { getCloudinaryConfig, getProfilePhotoUrl, uploadProfilePhoto } from './js/cloudinary-client.js';
+
+    (async () => {
+      const result = await requireDashboard();
+      if (!result) return;
+      const { user } = result;
+      const profilePicture = document.getElementById('profile-picture');
+      const pictureInput = document.getElementById('profile-picture-input');
+      const pictureStatus = document.getElementById('picture-status');
+      const form = document.getElementById('profile-form');
+      const nameInput = document.getElementById('name');
+      const birthDateInput = document.getElementById('baby-birth-date');
+      const languageInput = document.getElementById('preferred-language');
+      const formMessage = document.getElementById('form-message');
+      const saveButton = document.getElementById('save-profile');
+      const { data: profile } = await getProfile(user.id);
+
+      nameInput.value = profile?.name || user.user_metadata?.display_name || '';
+      birthDateInput.value = profile?.baby_birth_date || '';
+      languageInput.value = profile?.preferred_language || 'english';
+      if (profile?.avatar_url || user.user_metadata?.avatar_url) {
+        profilePicture.src = getProfilePhotoUrl(profile.avatar_url || user.user_metadata?.avatar_url);
+      }
+
+      pictureInput.addEventListener('change', async () => {
+        const file = pictureInput.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+          pictureStatus.textContent = 'Please choose an image smaller than 5 MB.';
+          pictureInput.value = '';
+          return;
+        }
+        pictureStatus.textContent = 'Uploading...';
+        try {
+          const config = getCloudinaryConfig();
+          if (!config.cloudName || !config.uploadPreset) throw new Error('Missing CLOUDINARY_CLOUD_NAME or CLOUDINARY_UPLOAD_PRESET.');
+          const secureUrl = await uploadProfilePhoto(file);
+          const { error } = await updateProfilePicture(secureUrl);
+          if (error) throw error;
+          profilePicture.src = getProfilePhotoUrl(secureUrl);
+          pictureStatus.textContent = 'Profile picture updated.';
+        } catch (error) {
+          console.error('Unable to update profile picture:', error);
+          pictureStatus.textContent = 'We could not update your picture. Please try again.';
+        } finally {
+          pictureInput.value = '';
+        }
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        formMessage.classList.add('hidden');
+        saveButton.disabled = true;
+        saveButton.textContent = 'Saving...';
+        const { error } = await upsertProfile(user.id, {
+          name: nameInput.value.trim(),
+          baby_birth_date: birthDateInput.value || null,
+          preferred_language: languageInput.value
+        });
+        saveButton.disabled = false;
+        saveButton.textContent = 'Save changes';
+        formMessage.classList.remove('hidden');
+        if (error) {
+          formMessage.className = 'text-sm text-[#ba1a1a]';
+          formMessage.textContent = error.code === '42501'
+            ? 'We could not save your changes because your profile permissions need to be repaired in Supabase. Run the RLS policy repair SQL in SUPABASE_SETUP.md.'
+            : `We could not save your changes: ${error.message}`;
+          return;
+        }
+        formMessage.className = 'text-sm text-[#566250]';
+        formMessage.textContent = 'Your profile has been updated.';
+      });
+    })();
+  </script>
+</body>
+</html>

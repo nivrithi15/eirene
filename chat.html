@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Talk to Eirene</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e9e0e1",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#e0d8d9",
+                        "on-surface-variant": "#514345",
+                        "secondary-container": "#ffc1d5",
+                        "primary": "#82505b",
+                        "primary-fixed": "#ffd9df",
+                        "outline": "#837375",
+                        "tertiary": "#566250",
+                        "primary-fixed-dim": "#f5b6c1",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#f3b6c9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#efe6e7",
+                        "on-surface": "#1e1b1c",
+                        "primary-container": "#c98f9a",
+                        "surface-container": "#f5eced",
+                        "on-primary-fixed-variant": "#673943",
+                        "inverse-on-surface": "#f8eff0",
+                        "on-primary-container": "#532933",
+                        "surface-bright": "#fff8f8",
+                        "inverse-primary": "#f5b6c1",
+                        "on-error-container": "#93000a",
+                        "secondary": "#815061",
+                        "on-tertiary-fixed": "#141e10",
+                        "tertiary-fixed-dim": "#bdcbb5",
+                        "on-secondary-fixed-variant": "#66394a",
+                        "surface": "#fff8f8",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#2d3929",
+                        "on-primary-fixed": "#330f19",
+                        "error-container": "#ffdad6",
+                        "background": "#fff8f8",
+                        "surface-container-highest": "#e9e0e1",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#faf1f2",
+                        "on-background": "#1e1b1c",
+                        "on-tertiary-fixed-variant": "#3e4a39",
+                        "surface-tint": "#82505b",
+                        "outline-variant": "#d5c2c4",
+                        "tertiary-fixed": "#d9e7d0",
+                        "inverse-surface": "#342f30",
+                        "on-secondary-container": "#7b4c5d",
+                        "on-secondary-fixed": "#330f1e",
+                        "tertiary-container": "#95a28e",
+                        "secondary-fixed": "#ffd9e3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff8f8;
+            color: #1e1b1c;
+        }
+        
+        .bg-pattern {
+            background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9wHEpjgOxZd9W6denSxwISM4BBD_rme0uq1koyPmwH1iez_VafwwQqbGKnzFYUEmBrtRtErK1DtW6WdKKioi-TzIa09A0EH9CXjppR_FgK55i7JdG9jh8AyjYsLuZ1y3zSTp1D7BuVNRoyO4-QMSQa1Xa9WdaY3udx0aRvbwqMAWmjbtH5jLWJgSw1UlRez3ghO7pKXnPE3FStY9CvhfpBHVAf1YqbRDZ7kZ88WgbFtsXBs8XYV7h2mIDZFpFZXIEbpA');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+        
+        /* Message Bubbles */
+        .msg-user {
+            background-color: #f5b6c1; /* primary-fixed-dim */
+            color: #330f19; /* on-primary-fixed */
+            border-radius: 20px 20px 0 20px;
+        }
+        
+        .msg-eirene {
+            background-color: #f5eced; /* surface-container */
+            color: #1e1b1c; /* on-surface */
+            border-radius: 20px 20px 20px 0;
+            box-shadow: 0 4px 20px rgba(130,80,91,0.05); /* very subtle diffused shadow */
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e9e0e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d5c2c4;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col relative overflow-hidden">
+<!-- Global Background Pattern -->
+<div class="absolute inset-0 bg-pattern z-0"></div>
+<!-- Top Navigation Bar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-stack-md max-w-7xl mx-auto bg-background/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<img alt="Eirene Logo" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlUVM13pAKrGBzvX84vSnzR1P5KJVG8A_FDbCqxMlrQq92dzmt1Gab7XksXn3TyBjokOVua0vXdDDSIgbHtrB8xCPfquX_iHh2tlWxQtukT8xIVQc8qxBDqeB5kr3M6BL1XXq-rBC-LaWFNJidnrfF5F174IIIgn3BRuGQ1m6B_yLpvb_otU3d3J9o0u5hVNZuLy3ibjHiFCttrQd6udKsVEqlJ5VrMycyNEhr5FgQRPxGs0W7sHqnbOicZfeT9ePumKU">
+<span class="font-headline-md text-headline-md font-semibold text-primary">Eirene</span>
+</div>
+
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<a href="check-in.html" class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-secondary transition-colors">
+                Check in
+            </a>
+</div>
+</nav>
+<!-- Main Layout Container -->
+<div class="flex-grow flex pt-[88px] relative z-10 max-w-7xl mx-auto w-full px-container-margin md:px-0">
+<!-- Center Chat Area -->
+<main class="flex-grow flex flex-col w-full max-w-none h-[calc(100vh-88px)]">
+<!-- Chat Header -->
+<header class="py-stack-md flex flex-col items-center border-b border-surface-variant/50 sticky top-0 bg-background/90 backdrop-blur-sm z-20">
+<h1 class="font-headline-lg text-headline-lg text-primary">Talk to Eirene</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-center">A private space to talk, reflect, or simply be heard.</p>
+<div class="flex items-center gap-1 mt-2 text-outline font-label-md text-label-md bg-surface-container-low px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="">Private space</span>
+</div>
+</header>
+<!-- Scrollable Messages Area -->
+<div class="flex-grow overflow-y-auto px-4 py-section-gap flex flex-col gap-6 relative" id="chat-messages">
+<!-- Welcome State (Initially Visible) -->
+<div class="flex flex-col items-center justify-center h-full text-center fade-in" id="welcome-state">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-3xl">psychiatry</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">What's on your mind?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">You don't have to know exactly what to say. Start wherever feels comfortable.</p>
+<div class="flex flex-wrap justify-center gap-3 mt-8 max-w-lg">
+<button class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-body-md text-body-md hover:bg-surface-variant transition-colors fade-in" style="animation-delay: 0.1s">Today has been a lot.</button>
+<button class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-body-md text-body-md hover:bg-surface-variant transition-colors fade-in" style="animation-delay: 0.2s">I just need to vent.</button>
+<button class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-body-md text-body-md hover:bg-surface-variant transition-colors fade-in" style="animation-delay: 0.3s">Feeling a bit lost today.</button>
+</div>
+</div>
+<!-- Example Messages (Hidden initially, shown for demonstration) -->
+<div class="hidden flex-col gap-6" id="mock-conversation">
+<!-- User Message -->
+<div class="flex justify-end fade-in">
+<div class="max-w-[80%] msg-user p-4 font-body-md text-body-md">
+                            Today was really overwhelming. The baby wouldn't settle and I just feel like I'm failing.
+                        </div>
+</div>
+<!-- Eirene Message -->
+<div class="flex justify-start fade-in">
+<div class="max-w-[80%] relative group">
+<div class="text-[10px] uppercase font-semibold tracking-wider text-outline mb-1 ml-1 flex items-center gap-1">
+<img alt="icon" class="w-3 h-3 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNcJFjobJMbzxuLrczfh6im1sg2wNrzroKmTabDGdIMW0MfExff8EANlqzddTE6yC1nejoyzGKtUzdohDeuRz7vhDVh6Zjl3IFMnp_pMMPzhvPMnT8jUDSRboBV865P8NWcO8RQfM-J7rlYHPN_DQTSdokm03BS-kds2PXyLU9L6CEOz0qop4xyivIlYij4xYQ02WYLhNq7yq2RNjEsSUFbTBGDb6cfc--_dP4O-Ig40focnTFu2Lw0x1XzgIT2v5IUCU"> Eirene
+                            </div>
+<div class="msg-eirene p-5 font-body-md text-body-md leading-relaxed">
+                                I hear you, and it is completely understandable that you feel overwhelmed. Those days when nothing seems to work are incredibly exhausting, both physically and emotionally. You are not failing; you are navigating a very tough moment. It's okay to feel this way. Have you had a chance to take even a tiny break for yourself today?
+                            </div>
+</div>
+</div>
+</div>
+                            </div>
+<!-- Input Area -->
+<div class="p-4 bg-background/90 backdrop-blur-md border-t border-surface-variant/50 sticky bottom-0">
+<div class="relative flex items-center bg-surface-container-low rounded-[24px] border border-surface-variant focus-within:border-primary transition-colors pr-2">
+<button class="p-3 text-outline hover:text-primary transition-colors rounded-full flex-shrink-0">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none max-h-32 py-4 px-2 font-body-md text-body-md placeholder-outline-variant" oninput="this.style.height = ''; this.style.height = Math.min(this.scrollHeight, 128) + 'px'" placeholder="Write what's on your mind..." rows="1" style="min-height: 56px;"></textarea>
+<button class="p-3 text-outline hover:text-primary transition-colors rounded-full flex-shrink-0">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="p-2 ml-1 bg-primary text-on-primary rounded-full hover:bg-secondary transition-colors shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<div class="mt-2 text-center">
+<p class="text-[10px] text-outline">Eirene provides supportive guidance, not medical advice.</p>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation (Shared Component) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface-container-low shadow-[0_-4px_20px_rgba(130,80,91,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1.5 hover:bg-primary-container/20 transition-all rounded-full" href="trends.html">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1.5 hover:bg-primary-container/20 transition-all rounded-full" href="#">
+<span class="material-symbols-outlined mb-1">edit_note</span>
+<span class="font-label-md text-label-md">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1.5 scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md text-label-md">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1.5 hover:bg-primary-container/20 transition-all rounded-full" href="#">
+<span class="material-symbols-outlined mb-1">insights</span>
+<span class="font-label-md text-label-md">Trends</span>
+</a>
+</nav>
+<script type="module">
+import { getSession, requireDashboard, supabase } from './js/supabase-client.js';
+
+(async () => {
+    const result = await requireDashboard();
+    if (!result) return;
+
+    const messages = document.getElementById('chat-messages');
+    const welcomeState = document.getElementById('welcome-state');
+    const mockConversation = document.getElementById('mock-conversation');
+    const input = document.querySelector('textarea[placeholder="Write what\'s on your mind..."]');
+    const sendButton = input?.closest('.relative')?.querySelector('button:last-child');
+    const suggestions = document.querySelectorAll('#welcome-state button');
+    const history = [];
+    let sending = false;
+
+    function appendMessage(role, text) {
+        const wrapper = document.createElement('div');
+        wrapper.className = role === 'user' ? 'flex justify-end fade-in' : 'flex justify-start fade-in';
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user' ? 'max-w-[80%] msg-user p-4 font-body-md text-body-md' : 'max-w-[80%] msg-eirene p-5 font-body-md text-body-md leading-relaxed';
+        bubble.textContent = text;
+        wrapper.append(bubble);
+        messages.append(wrapper);
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function hideDemoContent() {
+        welcomeState?.remove();
+        mockConversation?.remove();
+    }
+
+    function showError(message) {
+        let error = document.getElementById('chat-error');
+        if (!error) {
+            error = document.createElement('div');
+            error.id = 'chat-error';
+            error.className = 'flex justify-start fade-in';
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-eirene p-4 font-body-md text-body-md text-error';
+            error.append(bubble);
+            messages.append(error);
+        }
+        error.firstElementChild.textContent = message;
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function messageForFailure(error) {
+        if (!error.status) return 'Unable to connect right now. Please check your connection and try again.';
+        if (error.status === 401 || error.stage === 'AUTH_REQUIRED') return 'Please log in again to continue.';
+        if (error.stage?.includes('GROQ')) return 'Eirene is having trouble responding right now. Please try again.';
+        return `Chat error: ${error.stage || 'INVALID_RESPONSE'}`;
+    }
+
+    async function loadConversation() {
+        const { data, error } = await supabase
+            .from('ai_conversations')
+            .select('*')
+            .eq('user_id', result.user.id)
+            .order('created_at', { ascending: true })
+            .limit(30);
+        if (error || !data?.length) return false;
+
+        hideDemoContent();
+        data.forEach(item => {
+            const userText = item.user_message || item.message;
+            const assistantText = item.assistant_response;
+            if (userText) { history.push({ role: 'user', text: userText }); appendMessage('user', userText); }
+            if (assistantText) { history.push({ role: 'assistant', text: assistantText }); appendMessage('assistant', assistantText); }
+        });
+        return true;
+    }
+
+    function createTypingIndicator() {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex justify-start fade-in';
+        wrapper.id = 'typing-indicator';
+        const content = document.createElement('div');
+        content.className = 'max-w-[80%] relative group';
+        const label = document.createElement('div');
+        label.className = 'text-[10px] uppercase font-semibold tracking-wider text-outline mb-1 ml-1 flex items-center gap-1';
+        label.textContent = 'Eirene';
+        const bubble = document.createElement('div');
+        bubble.className = 'msg-eirene p-4 font-body-md text-body-md text-on-surface-variant flex items-center gap-2';
+        const status = document.createElement('span');
+        status.className = 'pulse';
+        status.textContent = 'Eirene is listening';
+        const dots = document.createElement('div');
+        dots.className = 'flex gap-1';
+        [0, 150, 300].forEach(delay => {
+            const dot = document.createElement('div');
+            dot.className = 'w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce';
+            dot.style.animationDelay = `${delay}ms`;
+            dots.append(dot);
+        });
+        bubble.append(status, dots);
+        content.append(label, bubble);
+        wrapper.append(content);
+        messages.append(wrapper);
+        messages.scrollTop = messages.scrollHeight;
+        return wrapper;
+    }
+
+    async function sendMessage(text) {
+        if (!text || sending) return;
+        sending = true;
+        hideDemoContent();
+        appendMessage('user', text);
+        history.push({ role: 'user', text });
+        input.value = '';
+        input.style.height = '56px';
+        const typingIndicator = createTypingIndicator();
+        if (sendButton) sendButton.disabled = true;
+        try {
+            const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+            console.log('CHAT_SESSION_EXISTS:', Boolean(session));
+            console.log('AUTH_HEADER_WILL_BE_SENT:', Boolean(session?.access_token));
+            if (sessionError || !session?.user || !session?.access_token) {
+                const error = new Error('Please log in again to continue.');
+                error.status = 401;
+                error.stage = 'AUTH_REQUIRED';
+                throw error;
+            }
+            const chatEndpoint = window.location.protocol === 'file:' ? 'http://localhost:5173/api/chat' : '/api/chat';
+            console.log('CHAT REQUEST SENT');
+            console.log('AUTH HEADER PRESENT:', true);
+            const response = await fetch(chatEndpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${session.access_token}`
+                },
+                body: JSON.stringify({ message: text, history })
+            });
+            const data = await response.json().catch(() => null);
+            console.log('API_RESPONSE_STATUS:', response.status);
+            console.log('API_RESPONSE_KEYS:', data && typeof data === 'object' ? Object.keys(data) : []);
+            console.log('API_RESPONSE_SUCCESS:', data?.success === true);
+            if (!data || typeof data !== 'object') {
+                const error = new Error('The API returned malformed JSON.');
+                error.stage = 'INVALID_RESPONSE';
+                error.status = response.status;
+                throw error;
+            }
+            if (!response.ok || data.success !== true) {
+                const error = new Error(data.message || data.error || 'Chat request failed');
+                error.stage = data.error;
+                error.status = response.status;
+                throw error;
+            }
+            const replyIsString = typeof data.reply === 'string';
+            console.log('REPLY_IS_STRING:', replyIsString);
+            if (!replyIsString || !data.reply.trim()) {
+                console.error('INVALID_RESPONSE: reply missing');
+                const error = new Error('INVALID_RESPONSE');
+                error.stage = 'INVALID_RESPONSE';
+                error.status = response.status;
+                throw error;
+            }
+            const reply = data.reply;
+            appendMessage('assistant', reply);
+            history.push({ role: 'assistant', text: reply });
+        } catch (error) {
+            console.error('[chat] request failed:', { stage: error.stage || 'CLIENT_REQUEST_FAILED', status: error.status || null, message: error.message });
+            showError(messageForFailure(error));
+        } finally {
+            typingIndicator.remove();
+            if (sendButton) sendButton.disabled = false;
+            sending = false;
+            input.focus();
+        }
+    }
+
+    await loadConversation();
+    suggestions.forEach(button => button.addEventListener('click', () => sendMessage(button.textContent.trim())));
+    input?.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            sendMessage(input.value.trim());
+        }
+    });
+    sendButton?.addEventListener('click', () => sendMessage(input.value.trim()));
+})();
+</script>
+
+
+</body>
+</html>
