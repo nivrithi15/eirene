@@ -51,7 +51,7 @@ async function handleApi(request, response) {
 }
 
 async function serveStatic(request, response) {
-  const requestedPath = request.url === '/' ? '/welcome.html' : request.url.split('?')[0];
+  const requestedPath = request.url === '/' ? '/index.html' : request.url.split('?')[0];
   if (requestedPath === '/.env.local' || requestedPath.startsWith('/.env.')) {
     response.writeHead(404); response.end('Not found'); return;
   }
