@@ -161,6 +161,85 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #d5c2c4;
         }
+
+        @media (max-width: 767px) {
+            body {
+                overflow: hidden;
+            }
+
+            #top-nav {
+                padding: 12px 16px;
+            }
+
+            #top-nav .flex.items-center.gap-4:last-child {
+                gap: 8px;
+            }
+
+            #top-nav .bg-primary {
+                padding: 8px 12px;
+            }
+
+            main {
+                height: calc(100dvh - 88px - 68px);
+                min-height: 0;
+            }
+
+            #chat-messages {
+                padding: 24px 8px;
+                gap: 16px;
+                padding-bottom: 20px;
+            }
+
+            #chat-messages .max-w-\[80\%\] {
+                max-width: 92%;
+            }
+
+            #chat-messages #welcome-state {
+                padding: 0 8px;
+            }
+
+            #chat-messages #welcome-state button {
+                padding: 10px 14px;
+            }
+
+            #chat-composer {
+                padding: 8px;
+            }
+
+            #chat-composer .relative {
+                padding-right: 4px;
+            }
+
+            #chat-composer button {
+                padding: 8px;
+            }
+
+            #chat-composer textarea {
+                min-height: 48px;
+                padding: 12px 4px;
+                font-size: 14px;
+                line-height: 20px;
+            }
+
+            #chat-composer .mt-2 {
+                margin-top: 4px;
+            }
+
+            #mobile-bottom-nav {
+                height: 68px;
+                padding: 4px 8px;
+            }
+
+            #mobile-bottom-nav a {
+                min-width: 0;
+                flex: 1;
+                padding: 4px 2px;
+            }
+
+            #mobile-bottom-nav a span:last-child {
+                font-size: 10px;
+            }
+        }
     </style>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -171,7 +250,7 @@
 <!-- Global Background Pattern -->
 <div class="absolute inset-0 bg-pattern z-0"></div>
 <!-- Top Navigation Bar (Shared Component) -->
-<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-stack-md max-w-7xl mx-auto bg-background/80 backdrop-blur-md">
+<nav id="top-nav" class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-stack-md max-w-7xl mx-auto bg-background/80 backdrop-blur-md">
 <div class="flex items-center gap-4">
 <img alt="Eirene Logo" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlUVM13pAKrGBzvX84vSnzR1P5KJVG8A_FDbCqxMlrQq92dzmt1Gab7XksXn3TyBjokOVua0vXdDDSIgbHtrB8xCPfquX_iHh2tlWxQtukT8xIVQc8qxBDqeB5kr3M6BL1XXq-rBC-LaWFNJidnrfF5F174IIIgn3BRuGQ1m6B_yLpvb_otU3d3J9o0u5hVNZuLy3ibjHiFCttrQd6udKsVEqlJ5VrMycyNEhr5FgQRPxGs0W7sHqnbOicZfeT9ePumKU">
 <span class="font-headline-md text-headline-md font-semibold text-primary">Eirene</span>
@@ -236,7 +315,7 @@
 </div>
                             </div>
 <!-- Input Area -->
-<div class="p-4 bg-background/90 backdrop-blur-md border-t border-surface-variant/50 sticky bottom-0">
+<div id="chat-composer" class="p-4 bg-background/90 backdrop-blur-md border-t border-surface-variant/50 sticky bottom-0">
 <div class="relative flex items-center bg-surface-container-low rounded-[24px] border border-surface-variant focus-within:border-primary transition-colors pr-2">
 <button class="p-3 text-outline hover:text-primary transition-colors rounded-full flex-shrink-0">
 <span class="material-symbols-outlined">attach_file</span>
@@ -256,7 +335,7 @@
 </main>
 </div>
 <!-- Mobile Bottom Navigation (Shared Component) -->
-<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface-container-low shadow-[0_-4px_20px_rgba(130,80,91,0.05)] rounded-t-xl">
+<nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface-container-low shadow-[0_-4px_20px_rgba(130,80,91,0.05)] rounded-t-xl">
 <a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1.5 hover:bg-primary-container/20 transition-all rounded-full" href="trends.html">
 <span class="material-symbols-outlined mb-1">home</span>
 <span class="font-label-md text-label-md">Home</span>
